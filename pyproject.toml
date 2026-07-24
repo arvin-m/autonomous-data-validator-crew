@@ -5,6 +5,7 @@ description = "Self-healing data pipeline with multi-agent validation"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "faker>=40.35.0",
     "fastapi>=0.139.0",
     "uvicorn[standard]>=0.51.0",
 ]
