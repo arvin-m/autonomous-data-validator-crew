@@ -8,6 +8,8 @@ RUN uv sync --frozen --no-install-project
 
 COPY src ./src
 COPY README.md ./
+COPY alembic.ini ./
+COPY alembic ./alembic
 RUN uv sync --frozen
 
 ENV PATH="/app/.venv/bin:$PATH"
