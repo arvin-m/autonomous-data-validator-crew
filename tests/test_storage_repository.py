@@ -10,7 +10,7 @@ def _valid_customer_record() -> dict:
 
 def _valid_order_record() -> dict:
     customers = generate_customers(1)
-    inventory = generate_inventory(1)
+    inventory = generate_inventory(3)
     return generate_orders(1, customers, inventory)[0].model_dump(mode="json")
 
 
