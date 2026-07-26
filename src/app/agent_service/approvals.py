@@ -4,7 +4,7 @@ Quarantine.proposed_fix) through the same executors graph/tools.py uses, so a hu
 decision is verified the same way an auto-applied one is - never a blind write.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from pydantic import ValidationError, create_model
@@ -81,7 +81,7 @@ def _field_name(row: models.Quarantine) -> str | None:
 
 def _mark_reviewed(row: models.Quarantine, approval_status: str, reviewer_note: str | None) -> None:
     row.approval_status = approval_status
-    row.reviewed_at = datetime.now(timezone.utc)
+    row.reviewed_at = datetime.now(UTC)
     row.reviewer_note = reviewer_note
 
 
@@ -226,9 +226,7 @@ def rollback_schema_override(
     row = _get_quarantine(session, quarantine_id)
     tool = (row.proposed_fix or {}).get("tool")
     if tool != ProposeSchemaChange.__name__ or row.approval_status != "approved":
-        raise NoActiveOverrideError(
-            f"quarantine {quarantine_id} has no approved schema override to roll back"
-        )
+        raise NoActiveOverrideError(f"quarantine {quarantine_id} has no approved schema override to roll back")
 
     entity_type = EndpointName(row.entity_type)
     field_name = _field_name(row)
@@ -251,7 +249,7 @@ def rollback_schema_override(
         confidence_score=0.0,
     )
     override.is_active = False
-    override.rolled_back_at = datetime.now(timezone.utc)
+    override.rolled_back_at = datetime.now(UTC)
     override.rolled_back_audit_log_id = audit.id
     _mark_reviewed(row, row.approval_status, reviewer_note)
     session.flush()

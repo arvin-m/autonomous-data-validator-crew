@@ -6,9 +6,7 @@ class DataStore:
     def __init__(self) -> None:
         self.customers: list[Customer] = generate_customers()
         self.inventory: list[InventoryItem] = generate_inventory()
-        self.orders: list[Order] = generate_orders(
-            n=200, customers=self.customers, inventory=self.inventory
-        )
+        self.orders: list[Order] = generate_orders(n=200, customers=self.customers, inventory=self.inventory)
 
 
 # Generated once at import time and held for the process lifetime; only the

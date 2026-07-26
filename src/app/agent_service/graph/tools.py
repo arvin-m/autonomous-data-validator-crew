@@ -9,11 +9,12 @@ would apply a schema change, so it is not merely gated by a confidence threshold
 from collections.abc import Callable
 from typing import Any
 
+from sqlalchemy.orm import Session
+
 from app.mock_api.faults import EndpointName
 from app.storage import models, repository
 from app.validation.results import ResponseValidationResult
 from app.validation.service import validate_response_health
-from sqlalchemy.orm import Session
 
 FetchFn = Callable[[EndpointName], tuple[int, float, bytes]]
 

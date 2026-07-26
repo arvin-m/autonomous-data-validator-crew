@@ -45,9 +45,7 @@ def monitor_node(state: AgentState) -> dict:
         f"monitor: category={state['failure_category']} check={state['check']} prior_attempts={prior_attempts}"
     )
     if prior_attempts >= MAX_REPAIR_ATTEMPTS:
-        trace.append(
-            f"monitor: prior_attempts >= {MAX_REPAIR_ATTEMPTS}, escalating without another repair attempt"
-        )
+        trace.append(f"monitor: prior_attempts >= {MAX_REPAIR_ATTEMPTS}, escalating without another repair attempt")
         return {"needs_attention": False, "reasoning_trace": trace}
     trace.append("monitor: incident needs attention, routing to validate")
     return {"needs_attention": True, "reasoning_trace": trace}
@@ -124,9 +122,7 @@ def supervisor_node(state: AgentState) -> dict:
         trace.append("supervisor: model chose to quarantine directly")
     elif state.get("confidence", 0.0) >= CONFIDENCE_THRESHOLD:
         route = "apply"
-        trace.append(
-            f"supervisor: confidence {state['confidence']:.2f} >= {CONFIDENCE_THRESHOLD}, auto-applying"
-        )
+        trace.append(f"supervisor: confidence {state['confidence']:.2f} >= {CONFIDENCE_THRESHOLD}, auto-applying")
     else:
         route = "quarantine"
         trace.append(
@@ -210,7 +206,10 @@ def apply_repair_node(state: AgentState, session: Session, fetch_fn: FetchFn) ->
         except ValidationError:
             trace.append("apply_repair: fix did not pass re-validation, quarantining instead")
             return _quarantine(
-                state, session, trace, resolution="quarantined",
+                state,
+                session,
+                trace,
+                resolution="quarantined",
                 proposed_action=f"coerce_or_backfill_field:{args['field']}_unverified",
             )
         row = repository.insert_valid(session, entity_type, validated)

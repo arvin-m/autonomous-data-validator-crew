@@ -3,7 +3,7 @@ import os
 os.environ.setdefault("GX_ANALYTICS_ENABLED", "False")
 
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import great_expectations as gx
@@ -56,7 +56,7 @@ def _coerce_datetime(value: Any):
 
 
 def _max_plausible_date() -> datetime:
-    return datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(days=1)
+    return datetime.now(UTC).replace(tzinfo=None) + timedelta(days=1)
 
 
 def run_statistical_checks(entity_type: EndpointName, records: list[dict[str, Any]]) -> list[BatchFinding]:
@@ -117,9 +117,7 @@ def run_statistical_checks(entity_type: EndpointName, records: list[dict[str, An
         return []
 
     batch = batch_definition.get_batch(batch_parameters={"dataframe": df})
-    result = batch.validate(
-        suite, result_format={"result_format": "COMPLETE", "include_unexpected_rows": True}
-    )
+    result = batch.validate(suite, result_format={"result_format": "COMPLETE", "include_unexpected_rows": True})
 
     findings = []
     for (check_name, field), expectation_result in zip(checks, result.results):

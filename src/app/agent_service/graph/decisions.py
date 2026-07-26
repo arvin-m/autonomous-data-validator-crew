@@ -32,9 +32,7 @@ class CoerceOrBackfillField(BaseModel):
 class QuarantineRecordDecision(BaseModel):
     """Give up on an automated fix and send the record to quarantine for manual review."""
 
-    confidence: float = Field(
-        ge=0.0, le=1.0, description="Confidence that quarantining (not fixing) is correct"
-    )
+    confidence: float = Field(ge=0.0, le=1.0, description="Confidence that quarantining (not fixing) is correct")
     rationale: str = Field(description="Why no automated fix is appropriate here")
 
 
