@@ -36,7 +36,7 @@ def ingest_record(session: Session, entity_type: EndpointName, record: dict[str,
         reason = str(errors[0]["msg"]) if errors else "validation failed"
         return quarantine_record(session, entity_type, record, errors, reason=reason)
 
-    row = _insert_valid(session, entity_type, validated)
+    row = insert_valid(session, entity_type, validated)
     write_audit_log(
         session,
         entity_type=entity_type,
@@ -56,17 +56,20 @@ def quarantine_record(
     validation_errors: list[dict[str, Any]],
     reason: str,
     confidence_score: float = 0.0,
+    resolution: str = "escalated",
 ) -> models.Quarantine:
-    """Insert a raw record and its validation errors into quarantine, plus an escalated
-    audit log entry. Public so the statistical validation layer can call it directly
-    for failures Pydantic alone wouldn't catch."""
+    """Insert a raw record and its validation errors into quarantine, plus an audit log
+    entry (resolution defaults to "escalated"; the agent graph passes "quarantined"
+    for its own low-confidence, non-destructive outcomes so the two are distinguishable).
+    Public so the statistical validation layer can call it directly for failures
+    Pydantic alone wouldn't catch."""
     audit = write_audit_log(
         session,
         entity_type=entity_type,
         entity_id=record.get(_NATURAL_KEY_FIELD[entity_type]),
         detected_issue=reason,
         proposed_action="quarantine",
-        resolution="escalated",
+        resolution=resolution,
         confidence_score=confidence_score,
     )
     quarantined = models.Quarantine(
@@ -123,7 +126,11 @@ def list_quarantine(
     return list(session.execute(stmt).scalars())
 
 
-def _insert_valid(session: Session, entity_type: EndpointName, validated):
+def insert_valid(session: Session, entity_type: EndpointName, validated):
+    """Insert an already-validated Pydantic model into its matching table. Public so
+    the agent graph can insert a repaired record without re-triggering
+    ingest_record's own auto_applied audit log entry (the graph writes its own, richer
+    entry reflecting the repair's actual confidence)."""
     if entity_type is EndpointName.CUSTOMERS:
         row = models.Customer(
             **validated.model_dump(exclude={"loyalty_tier"}),

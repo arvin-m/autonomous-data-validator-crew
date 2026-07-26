@@ -1,0 +1,117 @@
+import json
+import os
+from typing import Any
+
+from langchain_anthropic import ChatAnthropic
+from langchain_core.language_models import BaseChatModel
+
+from app.mock_api.faults import EndpointName
+from app.storage.db import session_scope
+from app.validation.results import (
+    BatchFinding,
+    BatchValidationResult,
+    RecordValidationResult,
+    ResponseValidationResult,
+)
+from app.validation.service import validate, validate_response_health
+
+from .client import fetch_records
+from .graph.builder import build_graph
+from .graph.state import AgentState
+
+# The mock API's DELAY fault sleeps 2s by default; validate_response_health's own 5.0s
+# default would miss it, so the runner uses the same tighter threshold the acceptance
+# test suite already established in test_validation_scenarios.py.
+UPSTREAM_INSTABILITY_TIMEOUT_THRESHOLD = 1.0
+
+
+def _record_incident(
+    entity_type: EndpointName, result: RecordValidationResult, record: dict[str, Any]
+) -> AgentState:
+    first = result.failures[0]
+    message = "; ".join(f.message for f in result.failures)
+    return AgentState(
+        entity_type=entity_type.value,
+        natural_key=result.natural_key,
+        record=record,
+        failure_category=first.category.value,
+        check="structural",
+        field=first.field,
+        message=message,
+        prior_attempts=0,
+        messages=[],
+        reasoning_trace=[],
+    )
+
+
+def _finding_incident(entity_type: EndpointName, finding: BatchFinding) -> AgentState:
+    return AgentState(
+        entity_type=entity_type.value,
+        natural_key=None,
+        record=None,
+        failure_category=finding.category.value,
+        check=finding.check,
+        field=finding.field,
+        message=finding.message,
+        prior_attempts=0,
+        messages=[],
+        reasoning_trace=[],
+    )
+
+
+def _response_incident(entity_type: EndpointName, health: ResponseValidationResult) -> AgentState:
+    return AgentState(
+        entity_type=entity_type.value,
+        natural_key=None,
+        record=None,
+        failure_category=health.category.value,
+        check=health.check,
+        field=None,
+        message=health.message,
+        prior_attempts=0,
+        messages=[],
+        reasoning_trace=[],
+    )
+
+
+def build_incidents(
+    entity_type: EndpointName, records: list[dict[str, Any]], result: BatchValidationResult
+) -> list[AgentState]:
+    incidents = [
+        _record_incident(entity_type, record_result, record)
+        for record_result, record in zip(result.record_results, records)
+        if not record_result.passed
+    ]
+    incidents.extend(_finding_incident(entity_type, finding) for finding in result.batch_findings)
+    return incidents
+
+
+def _default_llm() -> BaseChatModel:
+    return ChatAnthropic(model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5"))
+
+
+def run_cycle(entity_type: EndpointName, llm: BaseChatModel | None = None) -> dict[str, int]:
+    """Fetch entity_type from the mock upstream API, validate it, and run the agent graph
+    over every incident found. One session_scope() commit per incident, so one bad
+    incident does not roll back others already persisted in the same cycle."""
+    llm = llm or _default_llm()
+    status_code, elapsed_seconds, raw_body = fetch_records(entity_type)
+
+    health = validate_response_health(
+        status_code, elapsed_seconds, raw_body, timeout_threshold=UPSTREAM_INSTABILITY_TIMEOUT_THRESHOLD
+    )
+    if health is not None:
+        incidents = [_response_incident(entity_type, health)]
+    else:
+        records = json.loads(raw_body)
+        result = validate(entity_type, records)
+        incidents = build_incidents(entity_type, records, result)
+
+    counts = {"repaired": 0, "quarantined": 0, "escalated": 0}
+    for incident in incidents:
+        with session_scope() as session:
+            graph = build_graph(llm, session, fetch_records)
+            final_state = graph.invoke(incident)
+        decision = final_state.get("decision", "escalated")
+        counts[decision] = counts.get(decision, 0) + 1
+    return counts
