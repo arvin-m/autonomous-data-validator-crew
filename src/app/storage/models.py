@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import CheckConstraint, DateTime, Float, ForeignKey, Integer, JSON, String, func
+from sqlalchemy import Boolean, CheckConstraint, DateTime, Float, ForeignKey, Integer, JSON, String, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -92,6 +92,12 @@ class AuditLog(Base):
 
 class Quarantine(Base):
     __tablename__ = "quarantine"
+    __table_args__ = (
+        CheckConstraint(
+            "approval_status IN ('pending', 'approved', 'rejected')",
+            name="ck_quarantine_approval_status",
+        ),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     entity_type: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
@@ -102,3 +108,28 @@ class Quarantine(Base):
     quarantined_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
+    approval_status: Mapped[str] = mapped_column(String(20), nullable=False, server_default="pending")
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    reviewer_note: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    proposed_fix: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+
+
+class SchemaOverride(Base):
+    """A durable, reversible allowlist entry: (entity_type, field_name) is accepted as a
+    known field once approved. Approving/rolling back a schema-change proposal toggles a
+    row here rather than mutating any Pydantic model or table column."""
+
+    __tablename__ = "schema_overrides"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    entity_type: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
+    field_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    applied_audit_log_id: Mapped[int] = mapped_column(ForeignKey("audit_log.id"), nullable=False)
+    rolled_back_audit_log_id: Mapped[int | None] = mapped_column(
+        ForeignKey("audit_log.id"), nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    rolled_back_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

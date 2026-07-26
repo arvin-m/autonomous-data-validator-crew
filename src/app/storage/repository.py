@@ -25,6 +25,12 @@ def validate_record(entity_type: EndpointName, record: dict[str, Any]):
     return _SCHEMA_BY_ENTITY[entity_type].model_validate(record)
 
 
+def get_schema(entity_type: EndpointName) -> type:
+    """The Pydantic model class for entity_type. Public so the approval flow can
+    subclass it into a one-off permissive model for an approved schema override."""
+    return _SCHEMA_BY_ENTITY[entity_type]
+
+
 def ingest_record(session: Session, entity_type: EndpointName, record: dict[str, Any]):
     """Validate `record`; insert into the matching main table on success (with an
     auto_applied audit log entry), or quarantine it on ValidationError (with an
@@ -57,12 +63,14 @@ def quarantine_record(
     reason: str,
     confidence_score: float = 0.0,
     resolution: str = "escalated",
+    proposed_fix: dict[str, Any] | None = None,
 ) -> models.Quarantine:
     """Insert a raw record and its validation errors into quarantine, plus an audit log
     entry (resolution defaults to "escalated"; the agent graph passes "quarantined"
     for its own low-confidence, non-destructive outcomes so the two are distinguishable).
     Public so the statistical validation layer can call it directly for failures
-    Pydantic alone wouldn't catch."""
+    Pydantic alone wouldn't catch. `proposed_fix` records the agent's proposed
+    tool/args so a later human approval can reconstruct and re-run the exact fix."""
     audit = write_audit_log(
         session,
         entity_type=entity_type,
@@ -78,6 +86,7 @@ def quarantine_record(
         validation_errors=validation_errors,
         reason=reason,
         audit_log_id=audit.id,
+        proposed_fix=proposed_fix,
     )
     session.add(quarantined)
     session.flush()

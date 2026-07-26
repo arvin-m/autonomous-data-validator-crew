@@ -1,3 +1,4 @@
+import os
 from typing import Any
 
 from langchain_core.language_models import BaseChatModel
@@ -19,7 +20,9 @@ from .state import AgentState
 from .tools import FetchFn, coerce_or_backfill_field, quarantine_record_tool, retry_upstream_call
 
 MAX_REPAIR_ATTEMPTS = 2
-CONFIDENCE_THRESHOLD = 0.8
+# Conservative by default: a wrongly auto-applied fix is costlier than a human spending a
+# minute reviewing a queued item. Tunable per-deployment risk tolerance without a code change.
+CONFIDENCE_THRESHOLD = float(os.environ.get("CONFIDENCE_THRESHOLD", "0.8"))
 
 _NATURAL_KEY_FIELD: dict[EndpointName, str] = {
     EndpointName.CUSTOMERS: "customer_id",
@@ -142,6 +145,8 @@ def _quarantine(
     entity_type = EndpointName(state["entity_type"])
     record = _storage_record(state)
     validation_errors = [{"check": state["check"], "field": state.get("field"), "msg": state["message"]}]
+    repair_tool = state.get("repair_tool")
+    proposed_fix = {"tool": repair_tool, "args": state.get("repair_args")} if repair_tool else None
     quarantine_record_tool(
         session,
         entity_type,
@@ -150,6 +155,7 @@ def _quarantine(
         reason=state["message"],
         confidence_score=state.get("confidence", 0.0),
         resolution=resolution,
+        proposed_fix=proposed_fix,
     )
     decision = "escalated" if resolution == "escalated" else "quarantined"
     trace.append(f"{proposed_action}: {resolution}")
