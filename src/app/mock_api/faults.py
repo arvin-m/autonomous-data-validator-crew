@@ -67,7 +67,11 @@ DEFAULT_PARAMS: dict[tuple[EndpointName, FaultType], dict[str, Any]] = {
     (EndpointName.INVENTORY, FaultType.OUT_OF_RANGE): {"field": "quantity_available", "rate": 0.3},
     (EndpointName.CUSTOMERS, FaultType.OUT_OF_RANGE): {"field": "loyalty_points", "rate": 0.3},
     (EndpointName.ORDERS, FaultType.MALFORMED_DATE): {"field": "order_date", "rate": 0.3, "style": "invalid_string"},
-    (EndpointName.INVENTORY, FaultType.MALFORMED_DATE): {"field": "last_restocked_at", "rate": 0.3, "style": "invalid_string"},
+    (EndpointName.INVENTORY, FaultType.MALFORMED_DATE): {
+        "field": "last_restocked_at",
+        "rate": 0.3,
+        "style": "invalid_string",
+    },
     (EndpointName.CUSTOMERS, FaultType.MALFORMED_DATE): {"field": "created_at", "rate": 0.3, "style": "invalid_string"},
     (EndpointName.ORDERS, FaultType.DELAY): {"seconds": 2.0},
     (EndpointName.INVENTORY, FaultType.DELAY): {"seconds": 2.0},

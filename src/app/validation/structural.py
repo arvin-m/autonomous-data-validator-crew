@@ -32,9 +32,7 @@ def _categorize(err: dict[str, Any], record: dict[str, Any]) -> FailureCategory:
     return FailureCategory.SCHEMA_DRIFT
 
 
-def validate_structural(
-    entity_type: EndpointName, index: int, record: dict[str, Any]
-) -> RecordValidationResult:
+def validate_structural(entity_type: EndpointName, index: int, record: dict[str, Any]) -> RecordValidationResult:
     """Re-validate a raw record against its mock_api schema. A Pydantic ValidationError
     is not always schema_drift in this project's taxonomy - null_storm and malformed_date
     also fail Pydantic, but must be categorized as data_quality to match FAULT_CATEGORY."""
@@ -52,6 +50,4 @@ def validate_structural(
             )
             for err in exc.errors()
         ]
-        return RecordValidationResult(
-            index=index, natural_key=natural_key, passed=False, failures=failures
-        )
+        return RecordValidationResult(index=index, natural_key=natural_key, passed=False, failures=failures)

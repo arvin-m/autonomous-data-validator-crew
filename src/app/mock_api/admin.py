@@ -1,7 +1,6 @@
 from fastapi import APIRouter
 
 from app.mock_api.faults import (
-    EndpointName,
     FaultConfig,
     FaultInjectionRequest,
     ResetFaultsRequest,

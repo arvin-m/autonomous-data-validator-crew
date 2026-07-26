@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import Boolean, CheckConstraint, DateTime, Float, ForeignKey, Integer, JSON, String, func
+from sqlalchemy import JSON, Boolean, CheckConstraint, DateTime, Float, ForeignKey, Integer, String, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -51,9 +51,7 @@ class Order(Base):
     total_amount: Mapped[float] = mapped_column(Float, nullable=False)
     payment_method: Mapped[str] = mapped_column(String(50), nullable=False)
 
-    line_items: Mapped[list["OrderLineItem"]] = relationship(
-        back_populates="order", cascade="all, delete-orphan"
-    )
+    line_items: Mapped[list["OrderLineItem"]] = relationship(back_populates="order", cascade="all, delete-orphan")
 
 
 class OrderLineItem(Base):
@@ -73,9 +71,7 @@ class OrderLineItem(Base):
 class AuditLog(Base):
     __tablename__ = "audit_log"
     __table_args__ = (
-        CheckConstraint(
-            "confidence_score >= 0 AND confidence_score <= 1", name="ck_audit_log_confidence_range"
-        ),
+        CheckConstraint("confidence_score >= 0 AND confidence_score <= 1", name="ck_audit_log_confidence_range"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
@@ -85,9 +81,7 @@ class AuditLog(Base):
     proposed_action: Mapped[str] = mapped_column(String(100), nullable=False)
     resolution: Mapped[str] = mapped_column(String(20), nullable=False)
     confidence_score: Mapped[float] = mapped_column(Float, nullable=False)
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
-    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 
 class Quarantine(Base):
@@ -105,9 +99,7 @@ class Quarantine(Base):
     validation_errors: Mapped[list[dict[str, Any]]] = mapped_column(JSON, nullable=False)
     reason: Mapped[str] = mapped_column(String(500), nullable=False)
     audit_log_id: Mapped[int | None] = mapped_column(ForeignKey("audit_log.id"), nullable=True)
-    quarantined_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
-    )
+    quarantined_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
     approval_status: Mapped[str] = mapped_column(String(20), nullable=False, server_default="pending")
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     reviewer_note: Mapped[str | None] = mapped_column(String(500), nullable=True)
@@ -126,10 +118,6 @@ class SchemaOverride(Base):
     field_name: Mapped[str] = mapped_column(String(100), nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     applied_audit_log_id: Mapped[int] = mapped_column(ForeignKey("audit_log.id"), nullable=False)
-    rolled_back_audit_log_id: Mapped[int | None] = mapped_column(
-        ForeignKey("audit_log.id"), nullable=True
-    )
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
-    )
+    rolled_back_audit_log_id: Mapped[int | None] = mapped_column(ForeignKey("audit_log.id"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
     rolled_back_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

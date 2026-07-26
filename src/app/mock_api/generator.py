@@ -90,9 +90,7 @@ def generate_orders(
             )
             for item in chosen_items
         ]
-        total_amount = round(
-            sum(li.unit_price * li.quantity for li in line_items), 2
-        )
+        total_amount = round(sum(li.unit_price * li.quantity for li in line_items), 2)
         orders.append(
             Order(
                 order_id=f"ORD-{i:06d}",

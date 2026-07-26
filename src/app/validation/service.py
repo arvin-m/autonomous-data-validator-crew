@@ -10,9 +10,7 @@ from app.validation.structural import validate_structural
 def validate(entity_type: EndpointName, records: list[dict[str, Any]]) -> BatchValidationResult:
     """Pure, deterministic entry point: no LLM or network call. Runs Pydantic structural
     checks per record plus Great Expectations statistical checks across the batch."""
-    record_results = [
-        validate_structural(entity_type, index, record) for index, record in enumerate(records)
-    ]
+    record_results = [validate_structural(entity_type, index, record) for index, record in enumerate(records)]
     batch_findings = run_statistical_checks(entity_type, records)
     passed = all(r.passed for r in record_results) and not batch_findings
     return BatchValidationResult(

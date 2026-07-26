@@ -25,9 +25,7 @@ from .graph.state import AgentState
 UPSTREAM_INSTABILITY_TIMEOUT_THRESHOLD = 1.0
 
 
-def _record_incident(
-    entity_type: EndpointName, result: RecordValidationResult, record: dict[str, Any]
-) -> AgentState:
+def _record_incident(entity_type: EndpointName, result: RecordValidationResult, record: dict[str, Any]) -> AgentState:
     first = result.failures[0]
     message = "; ".join(f.message for f in result.failures)
     return AgentState(

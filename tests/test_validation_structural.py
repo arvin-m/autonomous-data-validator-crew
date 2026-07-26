@@ -1,5 +1,5 @@
 from app.mock_api.faults import EndpointName
-from app.mock_api.generator import generate_orders, generate_customers, generate_inventory
+from app.mock_api.generator import generate_customers, generate_inventory, generate_orders
 from app.validation.results import FailureCategory
 from app.validation.structural import validate_structural
 
