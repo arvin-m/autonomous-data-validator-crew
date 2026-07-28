@@ -81,6 +81,7 @@ class AuditLog(Base):
     proposed_action: Mapped[str] = mapped_column(String(100), nullable=False)
     resolution: Mapped[str] = mapped_column(String(20), nullable=False)
     confidence_score: Mapped[float] = mapped_column(Float, nullable=False)
+    trace_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 

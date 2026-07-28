@@ -18,6 +18,7 @@ from app.validation.service import validate, validate_response_health
 from .client import fetch_records
 from .graph.builder import build_graph
 from .graph.state import AgentState
+from .tracing import invoke_config, new_trace_id
 
 # The mock API's DELAY fault sleeps 2s by default; validate_response_health's own 5.0s
 # default would miss it, so the runner uses the same tighter threshold the acceptance
@@ -107,9 +108,12 @@ def run_cycle(entity_type: EndpointName, llm: BaseChatModel | None = None) -> di
 
     counts = {"repaired": 0, "quarantined": 0, "escalated": 0}
     for incident in incidents:
+        trace_id = new_trace_id()
+        incident["trace_id"] = trace_id
+        config = invoke_config(trace_id, incident["entity_type"], incident["failure_category"])
         with session_scope() as session:
             graph = build_graph(llm, session, fetch_records)
-            final_state = graph.invoke(incident)
+            final_state = graph.invoke(incident, config=config)
         decision = final_state.get("decision", "escalated")
         counts[decision] = counts.get(decision, 0) + 1
     return counts

@@ -4,6 +4,7 @@ from langchain_core.messages import BaseMessage
 
 
 class AgentState(TypedDict, total=False):
+    trace_id: str | None
     entity_type: str
     natural_key: str | None
     record: dict[str, Any] | None

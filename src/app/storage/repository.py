@@ -64,13 +64,16 @@ def quarantine_record(
     confidence_score: float = 0.0,
     resolution: str = "escalated",
     proposed_fix: dict[str, Any] | None = None,
+    trace_id: str | None = None,
 ) -> models.Quarantine:
     """Insert a raw record and its validation errors into quarantine, plus an audit log
     entry (resolution defaults to "escalated"; the agent graph passes "quarantined"
     for its own low-confidence, non-destructive outcomes so the two are distinguishable).
     Public so the statistical validation layer can call it directly for failures
     Pydantic alone wouldn't catch. `proposed_fix` records the agent's proposed
-    tool/args so a later human approval can reconstruct and re-run the exact fix."""
+    tool/args so a later human approval can reconstruct and re-run the exact fix.
+    `trace_id` links this audit entry back to the LangSmith run that produced
+    the incident, when one exists."""
     audit = write_audit_log(
         session,
         entity_type=entity_type,
@@ -79,6 +82,7 @@ def quarantine_record(
         proposed_action="quarantine",
         resolution=resolution,
         confidence_score=confidence_score,
+        trace_id=trace_id,
     )
     quarantined = models.Quarantine(
         entity_type=entity_type.value,
@@ -102,6 +106,7 @@ def write_audit_log(
     proposed_action: str,
     resolution: str,
     confidence_score: float,
+    trace_id: str | None = None,
 ) -> models.AuditLog:
     """Append-only insert. No update/delete counterpart exists in this module."""
     entry = models.AuditLog(
@@ -111,6 +116,7 @@ def write_audit_log(
         proposed_action=proposed_action,
         resolution=resolution,
         confidence_score=confidence_score,
+        trace_id=trace_id,
     )
     session.add(entry)
     session.flush()
