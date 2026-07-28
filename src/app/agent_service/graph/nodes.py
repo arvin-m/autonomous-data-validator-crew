@@ -152,6 +152,7 @@ def _quarantine(
         confidence_score=state.get("confidence", 0.0),
         resolution=resolution,
         proposed_fix=proposed_fix,
+        trace_id=state.get("trace_id"),
     )
     decision = "escalated" if resolution == "escalated" else "quarantined"
     trace.append(f"{proposed_action}: {resolution}")
@@ -176,6 +177,7 @@ def apply_repair_node(state: AgentState, session: Session, fetch_fn: FetchFn) ->
                 proposed_action="retry_upstream_call",
                 resolution="auto_applied",
                 confidence_score=confidence,
+                trace_id=state.get("trace_id"),
             )
             trace.append("apply_repair: retry succeeded, upstream is healthy again")
             return {"decision": "repaired", "reasoning_trace": trace}
@@ -221,6 +223,7 @@ def apply_repair_node(state: AgentState, session: Session, fetch_fn: FetchFn) ->
             proposed_action=f"coerce_or_backfill_field:{args['field']}",
             resolution="auto_applied",
             confidence_score=confidence,
+            trace_id=state.get("trace_id"),
         )
         trace.append(f"apply_repair: fixed field {args['field']}, inserted {row}")
         return {"decision": "repaired", "reasoning_trace": trace}
