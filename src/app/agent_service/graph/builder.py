@@ -4,6 +4,7 @@ from langchain_core.language_models import BaseChatModel
 from langgraph.graph import END, START, StateGraph
 from sqlalchemy.orm import Session
 
+from ..notifications import ConsoleNotifier, Notifier
 from .nodes import (
     apply_repair_node,
     escalate_node,
@@ -17,10 +18,13 @@ from .state import AgentState
 from .tools import FetchFn
 
 
-def build_graph(llm: BaseChatModel, session: Session, fetch_fn: FetchFn):
+def build_graph(llm: BaseChatModel, session: Session, fetch_fn: FetchFn, notifier: Notifier | None = None):
     """DI seam: production passes a real ChatAnthropic; tests pass a FakeToolCallingModel
     and a fetch_fn backed by the in-process mock-api TestClient, so the full graph
-    topology and routing logic runs with no network call and no API key."""
+    topology and routing logic runs with no network call and no API key. `notifier` is
+    the same seam for the escalation channel - swap ConsoleNotifier for a Slack/email
+    implementation without touching the graph."""
+    notifier = notifier or ConsoleNotifier()
     graph = StateGraph(AgentState)
     graph.add_node("monitor", monitor_node)
     graph.add_node("validate", validate_node)
@@ -28,7 +32,7 @@ def build_graph(llm: BaseChatModel, session: Session, fetch_fn: FetchFn):
     graph.add_node("supervisor", supervisor_node)
     graph.add_node("apply_repair", partial(apply_repair_node, session=session, fetch_fn=fetch_fn))
     graph.add_node("quarantine", partial(quarantine_node, session=session))
-    graph.add_node("escalate", partial(escalate_node, session=session))
+    graph.add_node("escalate", partial(escalate_node, session=session, notifier=notifier))
 
     graph.add_edge(START, "monitor")
     graph.add_conditional_edges(

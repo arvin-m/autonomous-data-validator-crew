@@ -21,4 +21,5 @@ class AgentState(TypedDict, total=False):
     destructive: bool
     route: str | None
     decision: str | None
+    quarantine_id: int | None
     reasoning_trace: list[str]

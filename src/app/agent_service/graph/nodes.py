@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.mock_api.faults import EndpointName
 from app.storage import repository
 
+from ..notifications import EscalationNotification, Notifier
 from .decisions import (
     DECISION_SCHEMAS,
     DESTRUCTIVE_DECISIONS,
@@ -143,7 +144,7 @@ def _quarantine(
     validation_errors = [{"check": state["check"], "field": state.get("field"), "msg": state["message"]}]
     repair_tool = state.get("repair_tool")
     proposed_fix = {"tool": repair_tool, "args": state.get("repair_args")} if repair_tool else None
-    quarantine_record_tool(
+    row = quarantine_record_tool(
         session,
         entity_type,
         record,
@@ -156,7 +157,7 @@ def _quarantine(
     )
     decision = "escalated" if resolution == "escalated" else "quarantined"
     trace.append(f"{proposed_action}: {resolution}")
-    return {"decision": decision, "reasoning_trace": trace}
+    return {"decision": decision, "quarantine_id": row.id, "reasoning_trace": trace}
 
 
 def apply_repair_node(state: AgentState, session: Session, fetch_fn: FetchFn) -> dict:
@@ -238,7 +239,33 @@ def quarantine_node(state: AgentState, session: Session) -> dict:
     return _quarantine(state, session, trace, resolution="quarantined", proposed_action=proposed_action)
 
 
-def escalate_node(state: AgentState, session: Session) -> dict:
+def _escalation_reason(state: AgentState) -> str:
+    if state.get("destructive"):
+        return "destructive proposal - never auto-applied, at any confidence"
+    if state.get("repair_tool") is None:
+        return f"repair attempts reached the cap of {MAX_REPAIR_ATTEMPTS} without resolving the incident"
+    return "supervisor routed to escalate"
+
+
+def escalate_node(state: AgentState, session: Session, notifier: Notifier) -> dict:
     trace = list(state["reasoning_trace"])
     proposed_action = state.get("repair_tool") or "monitor_attempt_cap_exceeded"
-    return _quarantine(state, session, trace, resolution="escalated", proposed_action=proposed_action)
+    result = _quarantine(state, session, trace, resolution="escalated", proposed_action=proposed_action)
+    notifier.send(
+        EscalationNotification(
+            quarantine_id=result["quarantine_id"],
+            entity_type=state["entity_type"],
+            natural_key=state.get("natural_key"),
+            failure_category=state["failure_category"],
+            check=state["check"],
+            field=state.get("field"),
+            message=state["message"],
+            proposed_action=state.get("repair_tool"),
+            proposed_args=state.get("repair_args"),
+            confidence=state.get("confidence", 0.0),
+            escalation_reason=_escalation_reason(state),
+            trace_id=state.get("trace_id"),
+        )
+    )
+    result["reasoning_trace"].append(f"escalate: notified human, review at /approvals/{result['quarantine_id']}")
+    return result
