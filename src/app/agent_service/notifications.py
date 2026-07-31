@@ -26,6 +26,7 @@ class EscalationNotification:
     quarantine_id: int
     entity_type: str
     natural_key: str | None
+    record_count: int
     failure_category: str
     check: str
     field: str | None
@@ -47,6 +48,8 @@ class EscalationNotification:
 
     def render(self) -> str:
         target = f"{self.entity_type}/{self.natural_key}" if self.natural_key else self.entity_type
+        if self.record_count > 1:
+            target += f" (+{self.record_count - 1} more record(s) with the same failure)"
         proposed = self.proposed_action or "none (no repair proposal reached)"
         lines = [
             f"ESCALATION #{self.quarantine_id} {target} [{self.failure_category}]",

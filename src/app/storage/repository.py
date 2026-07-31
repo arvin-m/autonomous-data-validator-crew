@@ -65,6 +65,7 @@ def quarantine_record(
     resolution: str = "escalated",
     proposed_fix: dict[str, Any] | None = None,
     trace_id: str | None = None,
+    additional_records: list[dict[str, Any]] | None = None,
 ) -> models.Quarantine:
     """Insert a raw record and its validation errors into quarantine, plus an audit log
     entry (resolution defaults to "escalated"; the agent graph passes "quarantined"
@@ -73,7 +74,8 @@ def quarantine_record(
     Pydantic alone wouldn't catch. `proposed_fix` records the agent's proposed
     tool/args so a later human approval can reconstruct and re-run the exact fix.
     `trace_id` links this audit entry back to the LangSmith run that produced
-    the incident, when one exists."""
+    the incident, when one exists. `additional_records` holds the other records
+    sharing this incident's failure, so one upstream fault yields one reviewable row."""
     audit = write_audit_log(
         session,
         entity_type=entity_type,
@@ -91,6 +93,8 @@ def quarantine_record(
         reason=reason,
         audit_log_id=audit.id,
         proposed_fix=proposed_fix,
+        additional_records=additional_records or None,
+        record_count=1 + len(additional_records or []),
     )
     session.add(quarantined)
     session.flush()

@@ -64,6 +64,7 @@ def quarantine_record_tool(
     resolution: str,
     proposed_fix: dict[str, Any] | None = None,
     trace_id: str | None = None,
+    additional_records: list[dict[str, Any]] | None = None,
 ) -> models.Quarantine:
     """Thin wrapper around storage.repository.quarantine_record for the graph's
     quarantine/escalate terminal nodes."""
@@ -77,4 +78,5 @@ def quarantine_record_tool(
         resolution=resolution,
         proposed_fix=proposed_fix,
         trace_id=trace_id,
+        additional_records=additional_records,
     )

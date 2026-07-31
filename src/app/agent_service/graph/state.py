@@ -8,6 +8,10 @@ class AgentState(TypedDict, total=False):
     entity_type: str
     natural_key: str | None
     record: dict[str, Any] | None
+    # Every record sharing this incident's failure signature; `record` is the first of them and
+    # is what the model reasons about. Empty for response-level and batch-finding incidents.
+    records: list[dict[str, Any]]
+    affected_count: int
     failure_category: str
     check: str
     field: str | None

@@ -78,11 +78,15 @@ def repair_node(state: AgentState, llm: BaseChatModel) -> dict:
         "A record ingestion pipeline flagged a failure. Choose exactly one response: retry "
         "the upstream call, coerce/backfill the field, quarantine the record, or propose a "
         "schema change. Report your confidence (0-1) and a short rationale.\n"
+        "affected_records is how many records in this batch failed identically; a high count "
+        "means systemic upstream drift rather than one malformed row. One record below is "
+        "shown as representative, and your decision is applied to all of them.\n"
         f"entity_type={state['entity_type']}\n"
         f"failure_category={state['failure_category']}\n"
         f"check={state['check']}\n"
         f"field={state.get('field')}\n"
         f"message={state['message']}\n"
+        f"affected_records={state.get('affected_count', 1)}\n"
         f"record={state.get('record')}\n"
     )
     bound = llm.bind_tools(DECISION_SCHEMAS)
@@ -132,15 +136,29 @@ def supervisor_node(state: AgentState) -> dict:
     return {"route": route, "reasoning_trace": trace}
 
 
+def _with_affected_count(message: str, count: int) -> str:
+    return message if count <= 1 else f"{message} (affected {count} records)"
+
+
 def _storage_record(state: AgentState) -> dict[str, Any]:
     return state.get("record") or {"_response_level_check": state["check"], "message": state["message"]}
 
 
 def _quarantine(
-    state: AgentState, session: Session, trace: list[str], *, resolution: str, proposed_action: str
+    state: AgentState,
+    session: Session,
+    trace: list[str],
+    *,
+    resolution: str,
+    proposed_action: str,
+    records: list[dict[str, Any]] | None = None,
 ) -> dict:
+    """`records` overrides the incident's own record group - used when a repair verified for
+    some records but not others, so only the unverified ones are quarantined."""
     entity_type = EndpointName(state["entity_type"])
-    record = _storage_record(state)
+    group = records if records is not None else state.get("records") or []
+    record = group[0] if group else _storage_record(state)
+    additional_records = group[1:] if len(group) > 1 else None
     validation_errors = [{"check": state["check"], "field": state.get("field"), "msg": state["message"]}]
     repair_tool = state.get("repair_tool")
     proposed_fix = {"tool": repair_tool, "args": state.get("repair_args")} if repair_tool else None
@@ -154,9 +172,10 @@ def _quarantine(
         resolution=resolution,
         proposed_fix=proposed_fix,
         trace_id=state.get("trace_id"),
+        additional_records=additional_records,
     )
     decision = "escalated" if resolution == "escalated" else "quarantined"
-    trace.append(f"{proposed_action}: {resolution}")
+    trace.append(f"{proposed_action}: {resolution} ({row.record_count} record(s))")
     return {"decision": decision, "quarantine_id": row.id, "reasoning_trace": trace}
 
 
@@ -197,17 +216,43 @@ def apply_repair_node(state: AgentState, session: Session, fetch_fn: FetchFn) ->
             return _quarantine(
                 state, session, trace, resolution="quarantined", proposed_action="coerce_or_backfill_field_no_record"
             )
-        repaired = coerce_or_backfill_field(
-            record,
-            field=args["field"],
-            strategy=args["strategy"],
-            coerce_to_type=args.get("coerce_to_type"),
-            backfill_value=args.get("backfill_value"),
-        )
-        try:
-            validated = repository.validate_record(entity_type, repaired)
-        except ValidationError:
-            trace.append("apply_repair: fix did not pass re-validation, quarantining instead")
+        # The fix is verified per record, not once for the group: a coercion that works on the
+        # representative record can still fail on another, and those must not be counted as
+        # repaired just because they shared a failure signature.
+        group = state.get("records") or [record]
+        verified: list[Any] = []
+        unverified: list[dict[str, Any]] = []
+        for candidate in group:
+            repaired = coerce_or_backfill_field(
+                candidate,
+                field=args["field"],
+                strategy=args["strategy"],
+                coerce_to_type=args.get("coerce_to_type"),
+                backfill_value=args.get("backfill_value"),
+            )
+            try:
+                verified.append(repository.validate_record(entity_type, repaired))
+            except ValidationError:
+                unverified.append(candidate)
+
+        for validated in verified:
+            repository.insert_valid(session, entity_type, validated)
+        if verified:
+            # One audit row per decision, not per record - the decision is what a human
+            # reviews, and the records themselves are already in the entity table.
+            repository.write_audit_log(
+                session,
+                entity_type=entity_type,
+                entity_id=getattr(verified[0], _NATURAL_KEY_FIELD[entity_type]),
+                detected_issue=_with_affected_count(state["message"], len(verified)),
+                proposed_action=f"coerce_or_backfill_field:{args['field']}",
+                resolution="auto_applied",
+                confidence_score=confidence,
+                trace_id=state.get("trace_id"),
+            )
+
+        if not verified:
+            trace.append("apply_repair: fix did not pass re-validation for any record, quarantining instead")
             return _quarantine(
                 state,
                 session,
@@ -215,18 +260,23 @@ def apply_repair_node(state: AgentState, session: Session, fetch_fn: FetchFn) ->
                 resolution="quarantined",
                 proposed_action=f"coerce_or_backfill_field:{args['field']}_unverified",
             )
-        row = repository.insert_valid(session, entity_type, validated)
-        repository.write_audit_log(
-            session,
-            entity_type=entity_type,
-            entity_id=getattr(validated, _NATURAL_KEY_FIELD[entity_type]),
-            detected_issue=state["message"],
-            proposed_action=f"coerce_or_backfill_field:{args['field']}",
-            resolution="auto_applied",
-            confidence_score=confidence,
-            trace_id=state.get("trace_id"),
-        )
-        trace.append(f"apply_repair: fixed field {args['field']}, inserted {row}")
+
+        trace.append(f"apply_repair: fixed field {args['field']} on {len(verified)} record(s)")
+        if unverified:
+            result = _quarantine(
+                state,
+                session,
+                trace,
+                resolution="quarantined",
+                proposed_action=f"coerce_or_backfill_field:{args['field']}_unverified",
+                records=unverified,
+            )
+            # Partially repaired: report the outcome of the records that still need a human
+            # rather than claiming the whole incident was fixed.
+            result["reasoning_trace"].append(
+                f"apply_repair: {len(unverified)} record(s) failed re-validation and were quarantined"
+            )
+            return result
         return {"decision": "repaired", "reasoning_trace": trace}
 
     trace.append(f"apply_repair: unrecognized repair_tool {repair_tool}, quarantining")
@@ -256,6 +306,7 @@ def escalate_node(state: AgentState, session: Session, notifier: Notifier) -> di
             quarantine_id=result["quarantine_id"],
             entity_type=state["entity_type"],
             natural_key=state.get("natural_key"),
+            record_count=max(1, state.get("affected_count", 1)),
             failure_category=state["failure_category"],
             check=state["check"],
             field=state.get("field"),
