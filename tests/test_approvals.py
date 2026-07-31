@@ -159,8 +159,11 @@ def test_approving_a_quarantined_proposal_applies_it_and_logs(client, db_session
     db_session.commit()
 
     assert row.approval_status == "approved"
-    [order] = db_session.execute(select(Order)).scalars().all()
-    assert order.payment_method == "unknown"
+    # The incident covers every record that failed identically, so approving it applies the
+    # fix to the whole group, not just the representative record.
+    orders = db_session.execute(select(Order)).scalars().all()
+    assert len(orders) == row.record_count > 1
+    assert all(order.payment_method == "unknown" for order in orders)
     entries = db_session.execute(select(AuditLog).order_by(AuditLog.id.desc())).scalars().all()
     assert entries[0].resolution == "approved_applied"
 
@@ -221,7 +224,8 @@ def test_schema_change_approval_and_rollback_roundtrip(client, db_session):
     db_session.commit()
 
     assert approved.approval_status == "approved"
-    [order] = db_session.execute(select(Order)).scalars().all()
+    orders = db_session.execute(select(Order)).scalars().all()
+    assert len(orders) == approved.record_count > 1
     [override] = db_session.execute(select(SchemaOverride)).scalars().all()
     assert override.is_active is True
     assert override.field_name == "discount_code"
@@ -232,8 +236,8 @@ def test_schema_change_approval_and_rollback_roundtrip(client, db_session):
     db_session.refresh(override)
     assert override.is_active is False
     assert override.rolled_back_at is not None
-    # Rollback reverses acceptance of future drift, not the already-applied record.
-    assert db_session.execute(select(Order)).scalars().all() == [order]
+    # Rollback reverses acceptance of future drift, not the already-applied records.
+    assert db_session.execute(select(Order)).scalars().all() == orders
     entries = db_session.execute(select(AuditLog).order_by(AuditLog.id.desc())).scalars().all()
     assert entries[0].resolution == "rolled_back"
     assert rolled_back.approval_status == "approved"

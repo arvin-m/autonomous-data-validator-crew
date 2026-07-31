@@ -33,6 +33,8 @@ def _record_incident(entity_type: EndpointName, result: RecordValidationResult, 
         entity_type=entity_type.value,
         natural_key=result.natural_key,
         record=record,
+        records=[record],
+        affected_count=1,
         failure_category=first.category.value,
         check="structural",
         field=first.field,
@@ -43,11 +45,40 @@ def _record_incident(entity_type: EndpointName, result: RecordValidationResult, 
     )
 
 
+def _signature(incident: AgentState) -> tuple[str, str, str | None, str]:
+    """What makes two record failures 'the same incident'. A schema change upstream hits every
+    record in the batch identically; asking the model about each one separately costs an LLM
+    call per record and buries the human in identical approvals for a single root cause."""
+    return (
+        incident["failure_category"],
+        incident["check"],
+        incident.get("field"),
+        incident["message"],
+    )
+
+
+def _group_record_incidents(incidents: list[AgentState]) -> list[AgentState]:
+    grouped: dict[tuple[str, str, str | None, str], AgentState] = {}
+    for incident in incidents:
+        key = _signature(incident)
+        existing = grouped.get(key)
+        if existing is None:
+            grouped[key] = incident
+            continue
+        # The first record stays the representative the model reasons about; the rest ride
+        # along so a repair or approval can be applied to the whole group.
+        existing["records"].append(incident["record"])
+        existing["affected_count"] += 1
+    return list(grouped.values())
+
+
 def _finding_incident(entity_type: EndpointName, finding: BatchFinding) -> AgentState:
     return AgentState(
         entity_type=entity_type.value,
         natural_key=None,
         record=None,
+        records=[],
+        affected_count=0,
         failure_category=finding.category.value,
         check=finding.check,
         field=finding.field,
@@ -63,6 +94,8 @@ def _response_incident(entity_type: EndpointName, health: ResponseValidationResu
         entity_type=entity_type.value,
         natural_key=None,
         record=None,
+        records=[],
+        affected_count=0,
         failure_category=health.category.value,
         check=health.check,
         field=None,
@@ -76,11 +109,13 @@ def _response_incident(entity_type: EndpointName, health: ResponseValidationResu
 def build_incidents(
     entity_type: EndpointName, records: list[dict[str, Any]], result: BatchValidationResult
 ) -> list[AgentState]:
-    incidents = [
+    record_incidents = [
         _record_incident(entity_type, record_result, record)
         for record_result, record in zip(result.record_results, records)
         if not record_result.passed
     ]
+    incidents = _group_record_incidents(record_incidents)
+    # Batch findings and response-level checks are already one per batch - nothing to group.
     incidents.extend(_finding_incident(entity_type, finding) for finding in result.batch_findings)
     return incidents
 

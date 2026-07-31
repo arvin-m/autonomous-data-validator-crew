@@ -105,6 +105,11 @@ class Quarantine(Base):
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     reviewer_note: Mapped[str | None] = mapped_column(String(500), nullable=True)
     proposed_fix: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    # A single upstream failure usually hits many records identically. `raw_record` stays the
+    # representative one so every existing read path keeps working; the rest live here, and
+    # record_count is raw_record plus additional_records.
+    additional_records: Mapped[list[dict[str, Any]] | None] = mapped_column(JSON, nullable=True)
+    record_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="1")
 
 
 class SchemaOverride(Base):

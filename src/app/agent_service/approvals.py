@@ -62,10 +62,17 @@ def serialize(row: models.Quarantine) -> dict[str, Any]:
         "audit_log_id": row.audit_log_id,
         "approval_status": row.approval_status,
         "proposed_fix": row.proposed_fix,
+        "record_count": row.record_count,
         "reviewer_note": row.reviewer_note,
         "quarantined_at": row.quarantined_at.isoformat() if row.quarantined_at else None,
         "reviewed_at": row.reviewed_at.isoformat() if row.reviewed_at else None,
     }
+
+
+def _group_records(row: models.Quarantine) -> list[dict[str, Any]]:
+    """Every record this quarantine row covers. One upstream fault is one row, so approving it
+    applies to the whole group - `raw_record` is just the representative one."""
+    return [row.raw_record, *(row.additional_records or [])]
 
 
 def _build_permissive_model(entity_type: EndpointName, field_name: str) -> type:
@@ -92,20 +99,26 @@ def _apply_schema_change(session: Session, row: models.Quarantine, confidence: f
         raise FixNotVerifiedError("no field name recorded for this schema-change proposal")
 
     permissive = _build_permissive_model(entity_type, field_name)
-    try:
-        permissive.model_validate(row.raw_record)
-    except ValidationError as exc:
-        raise FixNotVerifiedError(f"record still fails validation with the override applied: {exc}") from None
+    # Verify every record in the group before writing any of them. Unlike the automated path,
+    # an approval has no second place to put stragglers - the quarantine row it would fall back
+    # to is the one being approved - so this is all-or-nothing rather than partial.
+    validated_records = []
+    for record in _group_records(row):
+        try:
+            permissive.model_validate(record)
+        except ValidationError as exc:
+            raise FixNotVerifiedError(f"record still fails validation with the override applied: {exc}") from None
 
-    # The override widens what's *accepted*; the field's value still isn't persisted
-    # anywhere (no column for it), so insert against the strict schema with it stripped.
-    core_record = {k: v for k, v in row.raw_record.items() if k != field_name}
-    try:
-        validated = repository.validate_record(entity_type, core_record)
-    except ValidationError as exc:
-        raise FixNotVerifiedError(f"record without the overridden field still fails validation: {exc}") from None
+        # The override widens what's *accepted*; the field's value still isn't persisted
+        # anywhere (no column for it), so insert against the strict schema with it stripped.
+        core_record = {k: v for k, v in record.items() if k != field_name}
+        try:
+            validated_records.append(repository.validate_record(entity_type, core_record))
+        except ValidationError as exc:
+            raise FixNotVerifiedError(f"record without the overridden field still fails validation: {exc}") from None
 
-    repository.insert_valid(session, entity_type, validated)
+    for validated in validated_records:
+        repository.insert_valid(session, entity_type, validated)
     audit = repository.write_audit_log(
         session,
         entity_type=entity_type,
@@ -127,23 +140,28 @@ def _apply_schema_change(session: Session, row: models.Quarantine, confidence: f
 
 def _apply_coerce_or_backfill(session: Session, row: models.Quarantine, args: dict, confidence: float) -> None:
     entity_type = EndpointName(row.entity_type)
-    repaired = coerce_or_backfill_field(
-        row.raw_record,
-        field=args["field"],
-        strategy=args["strategy"],
-        coerce_to_type=args.get("coerce_to_type"),
-        backfill_value=args.get("backfill_value"),
-    )
-    try:
-        validated = repository.validate_record(entity_type, repaired)
-    except ValidationError as exc:
-        raise FixNotVerifiedError(f"fix did not pass re-validation: {exc}") from None
+    # All-or-nothing across the group, for the same reason as _apply_schema_change.
+    validated_records = []
+    for record in _group_records(row):
+        repaired = coerce_or_backfill_field(
+            record,
+            field=args["field"],
+            strategy=args["strategy"],
+            coerce_to_type=args.get("coerce_to_type"),
+            backfill_value=args.get("backfill_value"),
+        )
+        try:
+            validated_records.append(repository.validate_record(entity_type, repaired))
+        except ValidationError as exc:
+            raise FixNotVerifiedError(f"fix did not pass re-validation: {exc}") from None
 
-    repository.insert_valid(session, entity_type, validated)
+    for validated in validated_records:
+        repository.insert_valid(session, entity_type, validated)
+    # One audit row per human decision, matching the automated path.
     repository.write_audit_log(
         session,
         entity_type=entity_type,
-        entity_id=getattr(validated, _NATURAL_KEY_FIELD[entity_type]),
+        entity_id=getattr(validated_records[0], _NATURAL_KEY_FIELD[entity_type]),
         detected_issue=row.reason,
         proposed_action=f"coerce_or_backfill_field:{args['field']}",
         resolution="approved_applied",
