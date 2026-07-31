@@ -45,3 +45,14 @@ class FakeToolCallingModel(BaseChatModel):
 
 def tool_call(name: str, args: dict[str, Any]) -> dict[str, Any]:
     return {"name": name, "args": args, "id": f"call-{name}", "type": "tool_call"}
+
+
+class RecordingNotifier:
+    """Notifier test double: keeps every escalation notification the graph sent, so tests
+    can assert both the count (exactly one per escalation, zero otherwise) and the payload."""
+
+    def __init__(self) -> None:
+        self.sent: list[Any] = []
+
+    def send(self, notification: Any) -> None:
+        self.sent.append(notification)
