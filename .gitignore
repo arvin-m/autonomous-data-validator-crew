@@ -9,3 +9,6 @@ __pycache__/
 
 # Docker
 postgres-data/
+
+# Harness working output. Live results are committed under a distinct name.
+harness_results.json

@@ -90,12 +90,17 @@ class FaultConfig(BaseModel):
     endpoint: EndpointName
     fault_type: FaultType
     params: dict[str, Any] = Field(default_factory=dict)
+    # Responses this fault still applies to. None means it persists until reset. Setting it to 1
+    # models a *transient* failure - the blip a self-healing pipeline is supposed to ride out on
+    # its own, as opposed to a sustained outage that genuinely needs a human.
+    expires_after: int | None = None
 
 
 class FaultInjectionRequest(BaseModel):
     endpoint: EndpointName
     fault_type: FaultType
     params: dict[str, Any] = Field(default_factory=dict)
+    expires_after: int | None = None
 
 
 class ResetFaultsRequest(BaseModel):
@@ -107,13 +112,20 @@ class FaultRegistry:
         self._faults: dict[EndpointName, list[FaultConfig]] = {e: [] for e in EndpointName}
         self._next_id = 1
 
-    def add(self, endpoint: EndpointName, fault_type: FaultType, params: dict[str, Any]) -> FaultConfig:
+    def add(
+        self,
+        endpoint: EndpointName,
+        fault_type: FaultType,
+        params: dict[str, Any],
+        expires_after: int | None = None,
+    ) -> FaultConfig:
         merged_params = {**DEFAULT_PARAMS.get((endpoint, fault_type), {}), **params}
         config = FaultConfig(
             id=f"fault-{self._next_id}",
             endpoint=endpoint,
             fault_type=fault_type,
             params=merged_params,
+            expires_after=expires_after,
         )
         self._next_id += 1
         self._faults[endpoint].append(config)
@@ -134,6 +146,19 @@ class FaultRegistry:
 
     def for_endpoint(self, endpoint: EndpointName) -> list[FaultConfig]:
         return self._faults[endpoint]
+
+    def consume(self, endpoint: EndpointName) -> None:
+        """Age expiring faults by one response. Called after a response is built, so the fault
+        applies to the response that consumed it."""
+        surviving = []
+        for fault in self._faults[endpoint]:
+            if fault.expires_after is None:
+                surviving.append(fault)
+                continue
+            fault.expires_after -= 1
+            if fault.expires_after > 0:
+                surviving.append(fault)
+        self._faults[endpoint] = surviving
 
 
 registry = FaultRegistry()
@@ -255,6 +280,7 @@ async def respond_with_faults(endpoint: EndpointName, records: list[dict]) -> Re
     if error_fault is not None:
         status_code = error_fault.params.get("status_code", 503)
         message = error_fault.params.get("message", "Upstream service unavailable")
+        registry.consume(endpoint)
         return JSONResponse(status_code=status_code, content={"error": message, "endpoint": endpoint.value})
 
     for fault in active_faults:
@@ -269,6 +295,8 @@ async def respond_with_faults(endpoint: EndpointName, records: list[dict]) -> Re
         ratio = truncated_fault.params.get("ratio", 0.6)
         full_body = json.dumps(records)
         cut_body = full_body[: int(len(full_body) * ratio)]
+        registry.consume(endpoint)
         return Response(content=cut_body, media_type="application/json")
 
+    registry.consume(endpoint)
     return JSONResponse(content=records)

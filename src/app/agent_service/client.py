@@ -7,6 +7,10 @@ from app.mock_api.faults import EndpointName
 
 DEFAULT_MOCK_API_BASE_URL = "http://mock-api:8000"
 REQUEST_TIMEOUT_SECONDS = 10.0
+# How slow an upstream response has to be before it counts as an instability incident. The
+# detector and the retry verifier MUST share this: if the verifier is more permissive, a
+# sustained slow upstream gets declared healthy on retry and reported as repaired when it isn't.
+UPSTREAM_TIMEOUT_THRESHOLD_SECONDS = 1.0
 
 
 def fetch_records(entity_type: EndpointName) -> tuple[int, float, bytes]:

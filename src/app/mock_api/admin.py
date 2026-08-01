@@ -12,7 +12,7 @@ router = APIRouter(prefix="/admin")
 
 @router.post("/inject-fault")
 def inject_fault(request: FaultInjectionRequest) -> FaultConfig:
-    return registry.add(request.endpoint, request.fault_type, request.params)
+    return registry.add(request.endpoint, request.fault_type, request.params, request.expires_after)
 
 
 @router.post("/reset-faults")

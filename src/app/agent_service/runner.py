@@ -15,15 +15,13 @@ from app.validation.results import (
 )
 from app.validation.service import validate, validate_response_health
 
-from .client import fetch_records
+from .client import UPSTREAM_TIMEOUT_THRESHOLD_SECONDS, fetch_records
 from .graph.builder import build_graph
 from .graph.state import AgentState
 from .tracing import invoke_config, new_trace_id
 
-# The mock API's DELAY fault sleeps 2s by default; validate_response_health's own 5.0s
-# default would miss it, so the runner uses the same tighter threshold the acceptance
-# test suite already established in test_validation_scenarios.py.
-UPSTREAM_INSTABILITY_TIMEOUT_THRESHOLD = 1.0
+# Shared with the retry executor so detection and verification agree - see client.py.
+UPSTREAM_INSTABILITY_TIMEOUT_THRESHOLD = UPSTREAM_TIMEOUT_THRESHOLD_SECONDS
 
 
 def _record_incident(entity_type: EndpointName, result: RecordValidationResult, record: dict[str, Any]) -> AgentState:
