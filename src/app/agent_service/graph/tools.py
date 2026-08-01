@@ -11,6 +11,7 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
+from app.agent_service.client import UPSTREAM_TIMEOUT_THRESHOLD_SECONDS
 from app.mock_api.faults import EndpointName
 from app.storage import models, repository
 from app.validation.results import ResponseValidationResult
@@ -23,7 +24,9 @@ def retry_upstream_call(entity_type: EndpointName, fetch_fn: FetchFn) -> Respons
     """Re-fetch the entity from the upstream mock API and re-run the response-health check.
     Returns None if the retry came back healthy, or the (possibly still-failing) result."""
     status_code, elapsed_seconds, raw_body = fetch_fn(entity_type)
-    return validate_response_health(status_code, elapsed_seconds, raw_body)
+    return validate_response_health(
+        status_code, elapsed_seconds, raw_body, timeout_threshold=UPSTREAM_TIMEOUT_THRESHOLD_SECONDS
+    )
 
 
 def coerce_or_backfill_field(
