@@ -1,7 +1,7 @@
 """One upstream failure is one incident, one LLM call, one approval.
 
-The regression this guards against was invisible to the other agent tests because each of those
-drives exactly one incident: a single injected `add_field` fault produced 200 separate
+The regression this guards against was invisible to the other agent-graph tests because each of
+those drives exactly one incident: a single injected `add_field` fault produced 200 separate
 incidents, 200 sequential model calls, and 200 identical pending approvals.
 """
 
