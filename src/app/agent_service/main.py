@@ -33,7 +33,7 @@ def run_cycle_endpoint(entity_type: EndpointName | None = None) -> dict[str, dic
 @app.get("/approvals")
 def list_approvals(status: str = "pending") -> list[dict[str, Any]]:
     """The pending-approval queue: quarantined and escalated records awaiting a human
-    decision, backed by the same quarantine/audit tables the pipeline uses."""
+    decision, backed by the same quarantine/audit tables the rest of the pipeline uses."""
     with session_scope() as session:
         rows = approvals.list_by_status(session, status)
         return [approvals.serialize(row) for row in rows]

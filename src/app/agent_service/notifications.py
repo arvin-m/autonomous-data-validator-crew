@@ -1,8 +1,8 @@
 """Escalation notification channel: how the pipeline reaches a human.
 
 "Escalates to a human" is only true if something actually leaves the database. The
-`Notifier` protocol is the seam; `ConsoleNotifier` is the one implementation built for
-v1 (structured log line, no new dependency). A Slack/email/PagerDuty notifier is a class
+`Notifier` protocol is the seam; `ConsoleNotifier` is the included implementation
+(structured log line, no extra dependency). A Slack/email/PagerDuty notifier is a class
 with a `send()` method - see the README for the swap.
 
 Only escalations notify. Low-confidence quarantines still queue in `GET /approvals`

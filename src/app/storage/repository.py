@@ -26,8 +26,8 @@ def validate_record(entity_type: EndpointName, record: dict[str, Any]):
 
 
 def get_schema(entity_type: EndpointName) -> type:
-    """The Pydantic model class for entity_type. Public so the approval flow can
-    subclass it into a one-off permissive model for an approved schema override."""
+    """The Pydantic model class for entity_type. Public so the approval flow can subclass it
+    into a one-off permissive model for an approved schema override."""
     return _SCHEMA_BY_ENTITY[entity_type]
 
 
@@ -68,14 +68,14 @@ def quarantine_record(
     additional_records: list[dict[str, Any]] | None = None,
 ) -> models.Quarantine:
     """Insert a raw record and its validation errors into quarantine, plus an audit log
-    entry (resolution defaults to "escalated"; the agent graph passes "quarantined"
-    for its own low-confidence, non-destructive outcomes so the two are distinguishable).
-    Public so the statistical validation layer can call it directly for failures
-    Pydantic alone wouldn't catch. `proposed_fix` records the agent's proposed
-    tool/args so a later human approval can reconstruct and re-run the exact fix.
-    `trace_id` links this audit entry back to the LangSmith run that produced
-    the incident, when one exists. `additional_records` holds the other records
-    sharing this incident's failure, so one upstream fault yields one reviewable row."""
+    entry (resolution defaults to "escalated"; the agent graph passes "quarantined" for its
+    own low-confidence, non-destructive outcomes so the two are distinguishable).
+    Public so the statistical validation layer can call it directly for failures Pydantic
+    alone wouldn't catch. `proposed_fix` records the agent's proposed tool/args so a later
+    human approval can reconstruct and re-run the exact fix. `trace_id` links this audit
+    entry back to the tracing run that produced the incident, when one exists.
+    `additional_records` holds the other records sharing this incident's failure, so one
+    upstream fault yields one reviewable row."""
     audit = write_audit_log(
         session,
         entity_type=entity_type,
@@ -146,10 +146,10 @@ def list_quarantine(
 
 
 def insert_valid(session: Session, entity_type: EndpointName, validated):
-    """Insert an already-validated Pydantic model into its matching table. Public so
-    the agent graph can insert a repaired record without re-triggering
-    ingest_record's own auto_applied audit log entry (the graph writes its own, richer
-    entry reflecting the repair's actual confidence)."""
+    """Insert an already-validated Pydantic model into its matching table. Public so the
+    agent graph can insert a repaired record without re-triggering ingest_record's own
+    auto_applied audit log entry (the graph writes its own, richer entry reflecting the
+    repair's actual confidence)."""
     if entity_type is EndpointName.CUSTOMERS:
         row = models.Customer(
             **validated.model_dump(exclude={"loyalty_tier"}),
