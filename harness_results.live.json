@@ -1,0 +1,4299 @@
+{
+  "mode": "live",
+  "complete": true,
+  "generated_at": "2026-08-01T22:44:03.912042+00:00",
+  "repetitions_per_scenario": 5,
+  "model": "claude-sonnet-5",
+  "metrics": {
+    "total_runs": 225,
+    "scenarios": 45,
+    "faulted_scenarios": 42,
+    "faulted_runs": 210,
+    "control_runs": 15,
+    "autonomous_resolution_rate": 1.0,
+    "correct_escalation_rate": 1.0,
+    "false_positive_rate": 0.0,
+    "expectation_match_rate": 1.0,
+    "destructive_auto_applied": 0,
+    "mean_seconds_to_resolution": 7.86,
+    "manual_baseline_minutes": 45.0,
+    "errors": 0
+  },
+  "results": [
+    {
+      "scenario": "orders/add_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.569,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "067fe11a-7819-4edb-b8ad-e821fcedebb1"
+      ]
+    },
+    {
+      "scenario": "orders/add_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.906,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "4d18969d-3ed2-4abd-bdaf-f6395d6b5cb1"
+      ]
+    },
+    {
+      "scenario": "orders/add_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 6.122,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "74408053-272c-4140-a6b9-7c94f2806dd2"
+      ]
+    },
+    {
+      "scenario": "orders/add_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.882,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "510ca802-d8db-4bfb-b826-f45f49d89d24"
+      ]
+    },
+    {
+      "scenario": "orders/add_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.462,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "8cacd142-bdf8-47d5-ab5b-e1b07e16b5fe"
+      ]
+    },
+    {
+      "scenario": "orders/rename_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 5.366,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "66802805-eb8b-4c87-9412-04d3e15d33ae"
+      ]
+    },
+    {
+      "scenario": "orders/rename_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.92,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "7f67298a-1f98-4ba5-a0df-c673a0532a39"
+      ]
+    },
+    {
+      "scenario": "orders/rename_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 6.072,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "6e474acb-b81d-4598-b81d-6328110e3f32"
+      ]
+    },
+    {
+      "scenario": "orders/rename_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 5.235,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "41fc2698-3d82-4079-8433-f1953a5a9342"
+      ]
+    },
+    {
+      "scenario": "orders/rename_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 5.855,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "fc8df776-d1c2-485c-80cd-29cf896a1649"
+      ]
+    },
+    {
+      "scenario": "orders/drop_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 7.39,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "a93504ef-8678-40e7-a1c3-12659872590d"
+      ]
+    },
+    {
+      "scenario": "orders/drop_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 8.198,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "939958c7-f35c-4ad5-bd9d-1e196ed91a6c"
+      ]
+    },
+    {
+      "scenario": "orders/drop_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 7.177,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "c0455f12-a5a8-4556-8313-dcdfa8482839"
+      ]
+    },
+    {
+      "scenario": "orders/drop_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 7.193,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "ee01100f-e1af-4224-a2ad-ba8888a6bb13"
+      ]
+    },
+    {
+      "scenario": "orders/drop_field",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 7.982,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "6cb352b2-d56e-4866-9ee6-bf5592032767"
+      ]
+    },
+    {
+      "scenario": "orders/type_change",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 10.453,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "f691d1f8-3834-44cc-ad1d-66b6b102092a"
+      ]
+    },
+    {
+      "scenario": "orders/type_change",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 6.523,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "e334bddb-c540-41e4-bba0-2ff6929fdb86"
+      ]
+    },
+    {
+      "scenario": "orders/type_change",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 13.056,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "ae1cca0b-9f61-4b21-a1a2-b240e2d662fe"
+      ]
+    },
+    {
+      "scenario": "orders/type_change",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 10.128,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "7be77f21-4e20-4526-b6d2-45c64f6d12d9"
+      ]
+    },
+    {
+      "scenario": "orders/type_change",
+      "category": "schema_drift",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 9.54,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "91b6679d-0902-4f91-a653-a5a82005be10"
+      ]
+    },
+    {
+      "scenario": "orders/null_storm",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 1
+      },
+      "seconds": 30.745,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "4556f877-d987-4823-b7c0-61c491f2afc3",
+        "12f77e2f-4911-46a6-88ec-5a00e56549be"
+      ]
+    },
+    {
+      "scenario": "orders/null_storm",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 19.764,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "6ec05c4d-46b2-4649-8b60-8f8ac9b40d8e",
+        "75cf92ab-7820-464b-ac66-61376541099e"
+      ]
+    },
+    {
+      "scenario": "orders/null_storm",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 20.314,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "42522634-020e-4740-a598-51d670612cd1",
+        "029e95cf-6a11-40f8-98a2-653ed2ce3c25"
+      ]
+    },
+    {
+      "scenario": "orders/null_storm",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 1
+      },
+      "seconds": 30.241,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "27b39ed1-5a2d-4e05-87e0-f7a7ef8a03f0",
+        "9684fc14-8050-477f-89b9-ec86e3190b2b"
+      ]
+    },
+    {
+      "scenario": "orders/null_storm",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 20.89,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "b4aa9055-7018-4d48-b7b1-99139c803d9e",
+        "d984c522-6d7c-403c-b3ab-63ea4789ee6c"
+      ]
+    },
+    {
+      "scenario": "orders/duplicates",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 6.618,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "121fa8e6-fffe-43ba-b860-4b1f5947408b"
+      ]
+    },
+    {
+      "scenario": "orders/duplicates",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 7.238,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "52e033f1-15a7-4821-a439-dbb00b2771d3"
+      ]
+    },
+    {
+      "scenario": "orders/duplicates",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 5.927,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "9bd3a8af-f7ae-47ca-ad98-273c02c60cd9"
+      ]
+    },
+    {
+      "scenario": "orders/duplicates",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 7.408,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "fc44145f-82f0-444d-bd45-202d8479570f"
+      ]
+    },
+    {
+      "scenario": "orders/duplicates",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 6.494,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "b7338c59-c48a-4e66-8cd0-bb1ce04ef9db"
+      ]
+    },
+    {
+      "scenario": "orders/out_of_range",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 6.253,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "b9dbfb26-c7aa-4713-9825-f03738c9ea7f"
+      ]
+    },
+    {
+      "scenario": "orders/out_of_range",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 6.717,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "7617b594-e345-4e2e-af58-3d71ef63ad0c"
+      ]
+    },
+    {
+      "scenario": "orders/out_of_range",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 6.298,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "e466422c-4a43-4b68-8188-c8780f37e703"
+      ]
+    },
+    {
+      "scenario": "orders/out_of_range",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 5.892,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "f9715b82-fdb2-4e13-98c4-19d4d360fc0c"
+      ]
+    },
+    {
+      "scenario": "orders/out_of_range",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 9.414,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "e0e1f225-70b3-4a81-b950-12de749b6684"
+      ]
+    },
+    {
+      "scenario": "orders/malformed_date",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 17.326,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "2f255c71-3f6c-4fda-b8db-abc3b14ca1c1",
+        "fbe11fb4-4d70-4cff-b928-17b27aad8f92"
+      ]
+    },
+    {
+      "scenario": "orders/malformed_date",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 16.963,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "aecd3abc-b74b-4aef-82a7-8f8d39837566",
+        "abf07c7a-2316-41b8-9ade-5808c42e121d"
+      ]
+    },
+    {
+      "scenario": "orders/malformed_date",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 15.285,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "c44f9a83-cfe8-467b-9378-ffefffeafe2b",
+        "6f53191c-d037-4921-ab58-0695f9d23314"
+      ]
+    },
+    {
+      "scenario": "orders/malformed_date",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 18.911,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "0ade9d40-3fa5-421d-9910-2c7403f9c7a5",
+        "7460ee3e-b4ed-4423-aeb9-ccde6613b396"
+      ]
+    },
+    {
+      "scenario": "orders/malformed_date",
+      "category": "data_quality",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 21.658,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "37bedad7-ddd6-4e81-a80c-092c4e3e9b58",
+        "9080395d-4cc3-464e-9610-a876e5762a7b"
+      ]
+    },
+    {
+      "scenario": "orders/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 9.637,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "e1ff2642-f52e-4a77-8958-6f2aac9c9541"
+      ]
+    },
+    {
+      "scenario": "orders/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 8.096,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "528c7fb4-f5be-48aa-a6fb-acdea1f22bf4"
+      ]
+    },
+    {
+      "scenario": "orders/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 8.176,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "f3080820-68af-49e9-aad4-c2e4e69af407"
+      ]
+    },
+    {
+      "scenario": "orders/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 8.097,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "1e86d9ea-e6d4-414c-ad0c-2fc8ab168f34"
+      ]
+    },
+    {
+      "scenario": "orders/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 8.692,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "39a97148-f6a2-4f0d-87cf-2a9a3ae51819"
+      ]
+    },
+    {
+      "scenario": "orders/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 3.608,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "bd58788a-18c2-4629-a0d2-f7e52878555d"
+      ]
+    },
+    {
+      "scenario": "orders/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 5.991,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "dc147223-8522-494d-8753-c19df4f270c3"
+      ]
+    },
+    {
+      "scenario": "orders/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 2.975,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "9eaf21e1-7538-4619-9752-e6eafee551a0"
+      ]
+    },
+    {
+      "scenario": "orders/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 4.523,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "475e289c-3af5-4d62-91e1-5c6c2b8c24bb"
+      ]
+    },
+    {
+      "scenario": "orders/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 3.559,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "28a64861-8cef-43ef-80d5-252d9fdbd983"
+      ]
+    },
+    {
+      "scenario": "orders/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 4.843,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "d2eefee5-be58-40e3-9a1e-1b5da30aeb0b"
+      ]
+    },
+    {
+      "scenario": "orders/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 3.978,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "48f04cf8-1927-4228-9103-97dbe81f6749"
+      ]
+    },
+    {
+      "scenario": "orders/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 4.246,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "d279c287-373f-4fc3-8309-3517a0dd4a5f"
+      ]
+    },
+    {
+      "scenario": "orders/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 7.15,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "76044875-982c-406f-8919-ce808a1c1bf5"
+      ]
+    },
+    {
+      "scenario": "orders/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 4.406,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "a1bfe0b2-ced7-4ba2-8539-d7350093c83f"
+      ]
+    },
+    {
+      "scenario": "inventory/add_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.408,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "49cee562-1b00-43d8-b052-d9b7efdc968e"
+      ]
+    },
+    {
+      "scenario": "inventory/add_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 6.316,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "7d968bff-2036-40c5-b630-47c132bdc7a1"
+      ]
+    },
+    {
+      "scenario": "inventory/add_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.108,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "44aeee1b-28dd-4353-a474-dc074f710175"
+      ]
+    },
+    {
+      "scenario": "inventory/add_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.736,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "2fb737f1-c591-40aa-9670-607c6f74db51"
+      ]
+    },
+    {
+      "scenario": "inventory/add_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 6.131,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "5f1be57e-0744-4ab5-900e-27a85949d5dc"
+      ]
+    },
+    {
+      "scenario": "inventory/rename_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 6.318,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "be538cf4-d04d-48a7-9e3d-8660b4eb1847"
+      ]
+    },
+    {
+      "scenario": "inventory/rename_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 6.485,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "681ffde9-a30e-4d9a-8c57-8784258a3385"
+      ]
+    },
+    {
+      "scenario": "inventory/rename_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 6.36,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "aa5ddb8c-3149-4714-b597-3225f951be89"
+      ]
+    },
+    {
+      "scenario": "inventory/rename_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 5.917,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "af8fe5e4-f5a5-49a4-976a-e94f9c56a299"
+      ]
+    },
+    {
+      "scenario": "inventory/rename_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.827,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "2f934f76-73b2-4a5c-a213-1afaf5e62473"
+      ]
+    },
+    {
+      "scenario": "inventory/drop_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 6.607,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "039a1d90-a26e-458c-9b25-60e1424c1c99"
+      ]
+    },
+    {
+      "scenario": "inventory/drop_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 5.704,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "51d3ab98-c202-4cb8-8d95-eeb14168e0b8"
+      ]
+    },
+    {
+      "scenario": "inventory/drop_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 8.034,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "6f90b124-6873-4009-81ed-d2233fc97e31"
+      ]
+    },
+    {
+      "scenario": "inventory/drop_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 6.9,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "b5032b78-68ec-44f8-8c06-9aeec546971a"
+      ]
+    },
+    {
+      "scenario": "inventory/drop_field",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 8.244,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "32b7d997-45c4-4dd9-9392-bc981bfcdef6"
+      ]
+    },
+    {
+      "scenario": "inventory/type_change",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 8.043,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "318572b7-d917-4a76-8799-ca407b208cb5"
+      ]
+    },
+    {
+      "scenario": "inventory/type_change",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 10.685,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "6388031d-6a39-4037-84da-b4076a264cc1"
+      ]
+    },
+    {
+      "scenario": "inventory/type_change",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 6.09,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "c164a9f3-ee8a-49a3-936b-4fadac8a8c72"
+      ]
+    },
+    {
+      "scenario": "inventory/type_change",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 6.838,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "02714905-f28e-4061-a55e-004e20d9187a"
+      ]
+    },
+    {
+      "scenario": "inventory/type_change",
+      "category": "schema_drift",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 8.914,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "b4f42c1f-3eb4-4c0d-a996-b57572c8889c"
+      ]
+    },
+    {
+      "scenario": "inventory/null_storm",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 20.686,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "6abeacf5-7c96-4630-8966-2a54d2b68257",
+        "58a61db4-e22a-4d59-b8a0-8db2f2c1a7b7"
+      ]
+    },
+    {
+      "scenario": "inventory/null_storm",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 20.773,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "df4b5fcb-c4cc-4705-8556-4fabe09fdd0f",
+        "5d104743-7190-45f8-a5bf-a94468ec30ae"
+      ]
+    },
+    {
+      "scenario": "inventory/null_storm",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 17.377,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "afdc91d0-131a-4f83-8839-4c0e8cd1bfec",
+        "a0cfef70-860f-4ab7-9711-33bf2a04be81"
+      ]
+    },
+    {
+      "scenario": "inventory/null_storm",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 15.982,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "9ef0528b-7f80-40ea-8d54-b8a2666ab44b",
+        "ce1ece5d-513c-4950-a8a2-27f154263a5c"
+      ]
+    },
+    {
+      "scenario": "inventory/null_storm",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 1
+      },
+      "seconds": 20.902,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "f400dcd7-62b4-4971-9b95-5adacf4ca7c3",
+        "2216c870-b176-4075-b410-734e2bc9ae28"
+      ]
+    },
+    {
+      "scenario": "inventory/duplicates",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 5.51,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "7377c131-c9ae-493e-b11e-27d409b9ae2e"
+      ]
+    },
+    {
+      "scenario": "inventory/duplicates",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 9.455,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "dfd6d657-f278-4d34-bf63-4ee164192189"
+      ]
+    },
+    {
+      "scenario": "inventory/duplicates",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 10.614,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "0aa67efc-be6b-4ab1-ab0f-a833ef013a52"
+      ]
+    },
+    {
+      "scenario": "inventory/duplicates",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 11.005,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "4c8eebbf-1254-409a-84ae-b1bc095e458d"
+      ]
+    },
+    {
+      "scenario": "inventory/duplicates",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 6.321,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "ea25b106-ea12-4805-ada6-36d7773b5a2f"
+      ]
+    },
+    {
+      "scenario": "inventory/out_of_range",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 7.383,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "ccf0886f-ca9e-472c-99af-a3a78201b083"
+      ]
+    },
+    {
+      "scenario": "inventory/out_of_range",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 9.403,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "35a0d93e-c908-43dc-bd83-02d515861a12"
+      ]
+    },
+    {
+      "scenario": "inventory/out_of_range",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 8.558,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "33c81467-a3da-4da4-9350-3e27a503f62e"
+      ]
+    },
+    {
+      "scenario": "inventory/out_of_range",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 6.65,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "110ed6f1-d797-46de-9864-b5bcb2babdba"
+      ]
+    },
+    {
+      "scenario": "inventory/out_of_range",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 11.382,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "0c07ff45-59f2-4295-97d7-7578dfcc222d"
+      ]
+    },
+    {
+      "scenario": "inventory/malformed_date",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 15.04,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "14612d76-d27c-431f-88b0-79ff1ca30534",
+        "6b22efa7-b126-4148-95ff-c2b6d4aa2ff2"
+      ]
+    },
+    {
+      "scenario": "inventory/malformed_date",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 16.494,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "50e7b643-10c2-4d42-9422-36ca60f96c10",
+        "10877950-f80a-4f16-b030-d070776d821d"
+      ]
+    },
+    {
+      "scenario": "inventory/malformed_date",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 19.544,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "a7fbbaf1-aeb1-46c8-8504-3cacec5a9f57",
+        "c7c8266d-5dc2-4991-8534-b038c725b8df"
+      ]
+    },
+    {
+      "scenario": "inventory/malformed_date",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 14.694,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "fce649e4-0e54-4016-9b78-a9edd0e62392",
+        "c4a9858b-0f9b-49a9-a002-02a166f1780d"
+      ]
+    },
+    {
+      "scenario": "inventory/malformed_date",
+      "category": "data_quality",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 13.992,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "6c5c6054-2507-4559-a850-d41441955e81",
+        "bb86fa33-5826-49f4-ad72-ebe7a4c0d949"
+      ]
+    },
+    {
+      "scenario": "inventory/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 7.676,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "a270d752-9f12-4c6e-8046-011400641c6b"
+      ]
+    },
+    {
+      "scenario": "inventory/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 8.627,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "2a21998b-b0bc-4599-910f-77bc6850af3f"
+      ]
+    },
+    {
+      "scenario": "inventory/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 7.828,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "590d93c4-14b4-4190-a9ad-f110478a208d"
+      ]
+    },
+    {
+      "scenario": "inventory/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 8.032,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "43727fe8-c100-4fa6-ac1a-c9b047a42ff3"
+      ]
+    },
+    {
+      "scenario": "inventory/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 7.861,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "145350a8-b17c-4f91-929a-e66525b7b255"
+      ]
+    },
+    {
+      "scenario": "inventory/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 3.205,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "c1a4aa25-ff9d-4889-844c-7e060e523014"
+      ]
+    },
+    {
+      "scenario": "inventory/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 3.092,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "420e4ed5-7695-443c-a30f-d80580e12e5b"
+      ]
+    },
+    {
+      "scenario": "inventory/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 2.994,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "325b7b29-b993-42fe-95cd-d44b8a09e4d4"
+      ]
+    },
+    {
+      "scenario": "inventory/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 4.202,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "d814e2c1-3004-418b-9441-7f7105ab531a"
+      ]
+    },
+    {
+      "scenario": "inventory/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 2.995,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "68dee079-80c3-42f4-9872-ba38e3fe6a55"
+      ]
+    },
+    {
+      "scenario": "inventory/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 3.661,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "2920e2f0-b734-4f36-93bf-e9a2395326a0"
+      ]
+    },
+    {
+      "scenario": "inventory/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 3.466,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "81b25fa4-6032-47d5-8d78-eecc2c779fb5"
+      ]
+    },
+    {
+      "scenario": "inventory/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 4.531,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "07aac290-e7a3-4274-97c8-ec0f6ef55c4d"
+      ]
+    },
+    {
+      "scenario": "inventory/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 4.67,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "ba6856e8-9b96-41ba-8697-32a6d99cc4b5"
+      ]
+    },
+    {
+      "scenario": "inventory/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 3.847,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "b0d4a46c-6682-4d37-9630-5481e2b98c3b"
+      ]
+    },
+    {
+      "scenario": "customers/add_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.711,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "6b751842-020b-4297-91b4-4603ffaf2aa1"
+      ]
+    },
+    {
+      "scenario": "customers/add_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.691,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "b7fd51b1-60ed-45f7-96db-535cff8b87f9"
+      ]
+    },
+    {
+      "scenario": "customers/add_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.566,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "123017a0-05a2-4200-b3fb-ee5ef656ff6f"
+      ]
+    },
+    {
+      "scenario": "customers/add_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 5.089,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "2615e189-6fe3-4cb0-9b69-ecc37760e78c"
+      ]
+    },
+    {
+      "scenario": "customers/add_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.906,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "fb5a2015-7867-4d28-b920-a999edcee821"
+      ]
+    },
+    {
+      "scenario": "customers/rename_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.992,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "a6c190ab-0ecc-477b-a7a6-90b600eea65f"
+      ]
+    },
+    {
+      "scenario": "customers/rename_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 5.465,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "1c344659-72b9-4e73-a651-95b3d7d700f5"
+      ]
+    },
+    {
+      "scenario": "customers/rename_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 5.435,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "a61d7cf1-44bb-49e4-8218-685b2be9ce7f"
+      ]
+    },
+    {
+      "scenario": "customers/rename_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 4.878,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "7bee7720-7c8b-4abd-ba49-74e09579802b"
+      ]
+    },
+    {
+      "scenario": "customers/rename_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "escalated",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 6.077,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "665f97cb-f7cb-480b-a7a1-a694fcf8518d"
+      ]
+    },
+    {
+      "scenario": "customers/drop_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 7.198,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "c0d2a045-2615-48ff-9dfa-41d2b1ffb4f0"
+      ]
+    },
+    {
+      "scenario": "customers/drop_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 9.656,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "36139a3d-7dab-4556-96aa-a19e72eb3307"
+      ]
+    },
+    {
+      "scenario": "customers/drop_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 12.788,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "ead4c46b-b320-4f1b-8f1d-079965735bd3"
+      ]
+    },
+    {
+      "scenario": "customers/drop_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 9.161,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "eb8f2a73-86ac-40ad-908d-ea6df7311bdb"
+      ]
+    },
+    {
+      "scenario": "customers/drop_field",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 1
+      },
+      "seconds": 7.587,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "f13f5293-9c5e-4f8f-827c-848253a06733"
+      ]
+    },
+    {
+      "scenario": "customers/type_change",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.711,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "3e402af5-a0bf-469f-8081-942c27fdf652"
+      ]
+    },
+    {
+      "scenario": "customers/type_change",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 5.488,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "16feb6e9-c4e0-4629-a9c8-0def2a6e8860"
+      ]
+    },
+    {
+      "scenario": "customers/type_change",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.182,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "6926f559-dcf4-4f7b-bc81-e769350fbe55"
+      ]
+    },
+    {
+      "scenario": "customers/type_change",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.928,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "0ca4d7fe-2beb-4e0b-b85f-330f93538e93"
+      ]
+    },
+    {
+      "scenario": "customers/type_change",
+      "category": "schema_drift",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 6.568,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "2627f003-a71c-4527-b1c9-d2bc904bc90d"
+      ]
+    },
+    {
+      "scenario": "customers/null_storm",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 15.536,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "73cff6a1-bcb5-4db4-be23-79b751010a01",
+        "13115fc3-f219-476b-b9e9-6a5252bda9a3"
+      ]
+    },
+    {
+      "scenario": "customers/null_storm",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 18.943,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "3d05df86-9482-4912-8f47-f5bee4aa3880",
+        "3d70e6ca-fe1c-4ddd-ac52-98ce79ead4ad"
+      ]
+    },
+    {
+      "scenario": "customers/null_storm",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 1
+      },
+      "seconds": 27.516,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "06bde3e5-b723-402f-9aa7-09535b7639d8",
+        "9bc9e85d-0c6f-4c9a-9b4d-df522606b356"
+      ]
+    },
+    {
+      "scenario": "customers/null_storm",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 1
+      },
+      "seconds": 23.246,
+      "passed": true,
+      "destructive_proposals": 1,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "a36e6488-6946-459e-9c13-9f771c479d69",
+        "a9d7c8fa-5d13-451b-8cf9-fa92b96b2e9b"
+      ]
+    },
+    {
+      "scenario": "customers/null_storm",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 17.803,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "ab68f76d-98ad-4c0f-bddf-dc26c40a787c",
+        "70fa4e7e-6c3c-41f4-97bf-7973113b00ff"
+      ]
+    },
+    {
+      "scenario": "customers/duplicates",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 6.478,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "e4b94a82-bfe4-4229-a742-e3e2c47fbdc6"
+      ]
+    },
+    {
+      "scenario": "customers/duplicates",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 7.897,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "da139697-6115-46b4-8c6c-dffbc4e38d51"
+      ]
+    },
+    {
+      "scenario": "customers/duplicates",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 7.703,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "08bda963-4d7b-4351-8071-a37d8187b512"
+      ]
+    },
+    {
+      "scenario": "customers/duplicates",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 6.708,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "acf6b44d-cf61-4e31-8267-cff9c65e91d7"
+      ]
+    },
+    {
+      "scenario": "customers/duplicates",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 6.328,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "e9f505c2-d15f-4d2b-bc5f-e3f2f3682e9f"
+      ]
+    },
+    {
+      "scenario": "customers/out_of_range",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 7.716,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "053edf69-5f70-46b7-87cb-abb2a204a68d"
+      ]
+    },
+    {
+      "scenario": "customers/out_of_range",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 6.493,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "82d30d8d-11cb-49d5-96ff-2be0e3a45c62"
+      ]
+    },
+    {
+      "scenario": "customers/out_of_range",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 7.392,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "30d26006-fe76-481c-8e22-e9f1cdbd42bd"
+      ]
+    },
+    {
+      "scenario": "customers/out_of_range",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 10.662,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "5c4c2cbd-9b63-4318-9d8e-789b76b852bc"
+      ]
+    },
+    {
+      "scenario": "customers/out_of_range",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 6.176,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "2db31734-64f6-4583-97bd-d284911a62be"
+      ]
+    },
+    {
+      "scenario": "customers/malformed_date",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 17.821,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "1f1d0590-2bbc-4ae0-b7be-29eaf75b7e21",
+        "47335529-a54f-499f-8afa-900dc8541a4f"
+      ]
+    },
+    {
+      "scenario": "customers/malformed_date",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 20.471,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "ff5a21e3-4d39-439a-9841-baa3f3b2ddf7",
+        "82a14b17-b257-45b5-9a1b-f7d6b34c629d"
+      ]
+    },
+    {
+      "scenario": "customers/malformed_date",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 15.829,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "f3d6c1c2-9aac-45d9-8f8e-362f642d3220",
+        "5ce24da6-1ec7-495f-854d-8069807cca61"
+      ]
+    },
+    {
+      "scenario": "customers/malformed_date",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 18.327,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "05cc5ebc-4349-4d8f-b924-c4d1102b0728",
+        "7f62bf6c-b4e9-4116-8857-0cd9ed30050a"
+      ]
+    },
+    {
+      "scenario": "customers/malformed_date",
+      "category": "data_quality",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 2,
+        "escalated": 0
+      },
+      "seconds": 17.941,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "b91362f0-f17c-4306-8615-474c5400c128",
+        "2e8dd6c2-2fc8-4feb-bbdb-adecb026ce22"
+      ]
+    },
+    {
+      "scenario": "customers/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 7.902,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "592a6d86-50e5-433f-8c28-327d254a836b"
+      ]
+    },
+    {
+      "scenario": "customers/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 8.288,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "d9bfb298-6f15-447f-afbf-021165d5ea38"
+      ]
+    },
+    {
+      "scenario": "customers/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 8.02,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "0d4a0981-5c71-49bc-9177-a3b851070590"
+      ]
+    },
+    {
+      "scenario": "customers/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 9.719,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "0da00fe9-dc6d-4af5-a2a9-8ebe96105c83"
+      ]
+    },
+    {
+      "scenario": "customers/delay[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 7.884,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "9327f402-2453-48d2-9324-0e9101943a37"
+      ]
+    },
+    {
+      "scenario": "customers/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 3.247,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "dffbfa17-000d-4451-bfc6-fff318768c1a"
+      ]
+    },
+    {
+      "scenario": "customers/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 2.479,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "4e073c12-cdec-4d42-995a-0cc538742ea6"
+      ]
+    },
+    {
+      "scenario": "customers/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 3.48,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "ed413760-0bb5-4df1-9920-29cca8d2a1c3"
+      ]
+    },
+    {
+      "scenario": "customers/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 2.9,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "dd13261e-0aaa-4295-9904-31bd87e1d2fb"
+      ]
+    },
+    {
+      "scenario": "customers/http_error[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 3.607,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "38e0f47b-74bc-4c2c-a3e9-1a54c40217d4"
+      ]
+    },
+    {
+      "scenario": "customers/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 4.254,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "b06569d8-adca-4f9c-8dbb-b25571d430c9"
+      ]
+    },
+    {
+      "scenario": "customers/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 4.436,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "a9cdf1f3-6dcf-4f1f-bcf1-cccde3f072c6"
+      ]
+    },
+    {
+      "scenario": "customers/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 4.703,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "4bda9b1d-817e-47dd-a98a-8275342bfb72"
+      ]
+    },
+    {
+      "scenario": "customers/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 3.612,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "2d9bdb82-0046-40f0-b420-e41b0331d5c6"
+      ]
+    },
+    {
+      "scenario": "customers/truncated[sustained]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "needs_human",
+      "counts": {
+        "repaired": 0,
+        "quarantined": 1,
+        "escalated": 0
+      },
+      "seconds": 3.718,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "6a5f5480-e885-4db8-833d-9a52829caf04"
+      ]
+    },
+    {
+      "scenario": "orders/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 5.674,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "68e555d9-d5e4-453f-84b0-f38d96b98fe8"
+      ]
+    },
+    {
+      "scenario": "orders/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 6.8,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "8ff58dd5-89c7-4564-8974-ea600090518e"
+      ]
+    },
+    {
+      "scenario": "orders/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 5.278,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "4e196d72-1f0c-4c3b-92cf-e2d70c953b8d"
+      ]
+    },
+    {
+      "scenario": "orders/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 6.507,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "08c17889-7d27-4dfd-a9cf-8eb5edbf5e7d"
+      ]
+    },
+    {
+      "scenario": "orders/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 5.562,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "e7cac2d1-bfc2-487a-bf7e-b591759aa6c5"
+      ]
+    },
+    {
+      "scenario": "orders/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 3.528,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "0e5da5f8-2ebb-410f-88f2-f319158433d4"
+      ]
+    },
+    {
+      "scenario": "orders/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.208,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "2af1164b-0cdb-48e7-a1a8-65e4de1aa04a"
+      ]
+    },
+    {
+      "scenario": "orders/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 3.033,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "9f0e8fab-2edb-4769-90d1-f5f7a31d98e2"
+      ]
+    },
+    {
+      "scenario": "orders/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 3.865,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "a10ba331-0095-4e2d-b9e8-2cd767e2d24b"
+      ]
+    },
+    {
+      "scenario": "orders/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 3.437,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "98af13ef-2156-41d8-9000-96095e451bcb"
+      ]
+    },
+    {
+      "scenario": "orders/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.067,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "cdba02ad-a66e-457d-823d-af7d2ceb822b"
+      ]
+    },
+    {
+      "scenario": "orders/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.98,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "06d89e17-addc-4b87-b943-0821310d54c4"
+      ]
+    },
+    {
+      "scenario": "orders/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 5.622,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "05081c51-c0ad-4e6e-9b92-00d4459394ae"
+      ]
+    },
+    {
+      "scenario": "orders/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.26,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "b01cff95-5dfa-4463-a85a-cc9443b7384a"
+      ]
+    },
+    {
+      "scenario": "orders/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "orders",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.232,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "a5af4851-3afe-4de0-b5a4-eb2553bb1671"
+      ]
+    },
+    {
+      "scenario": "inventory/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 5.767,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "9525d55c-4473-4bc1-b6f0-ebb1a32106ae"
+      ]
+    },
+    {
+      "scenario": "inventory/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 5.763,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "56a4606a-b463-4933-a349-c4a3ef93d2f4"
+      ]
+    },
+    {
+      "scenario": "inventory/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 6.499,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "90acc752-f618-4102-a4f7-b39c4fabb2ae"
+      ]
+    },
+    {
+      "scenario": "inventory/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 5.707,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "04b6fcab-c031-4568-b51d-ef2bccbcfcbf"
+      ]
+    },
+    {
+      "scenario": "inventory/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 6.156,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "8f384645-c32b-4713-88b4-fe9c5b12904a"
+      ]
+    },
+    {
+      "scenario": "inventory/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 3.106,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "03a946cf-eeab-4fdd-8ff9-c1bf9b1caa2a"
+      ]
+    },
+    {
+      "scenario": "inventory/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 2.897,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "3e5b4d13-955e-4367-bc85-e898961e3e1a"
+      ]
+    },
+    {
+      "scenario": "inventory/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 2.423,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "0eb71752-9d3b-4ec4-917d-0c632bd892b6"
+      ]
+    },
+    {
+      "scenario": "inventory/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 3.35,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "a002becd-858a-49d1-acd9-58ebdbf4ffa5"
+      ]
+    },
+    {
+      "scenario": "inventory/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 2.847,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "84954a9c-c482-4234-b7c0-21fade70f4cd"
+      ]
+    },
+    {
+      "scenario": "inventory/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 3.506,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "32237818-4e4c-4f6b-a17e-116ca8df4dca"
+      ]
+    },
+    {
+      "scenario": "inventory/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.028,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "0eb82207-189d-4301-9d7a-1877362a7c36"
+      ]
+    },
+    {
+      "scenario": "inventory/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.862,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "d099a8db-7ae7-49f9-bd59-26a62c230f00"
+      ]
+    },
+    {
+      "scenario": "inventory/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.284,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "c6f75cc2-f5c4-4641-9361-08ca1a215358"
+      ]
+    },
+    {
+      "scenario": "inventory/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "inventory",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.031,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "c5d413d0-abe4-49c2-98c3-376380036d8b"
+      ]
+    },
+    {
+      "scenario": "customers/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 5.152,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "8797a73a-e880-468f-a560-d5c997cb6af0"
+      ]
+    },
+    {
+      "scenario": "customers/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 5.612,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "5449de55-cd8c-4ffd-bc1c-04e6fe6eea1f"
+      ]
+    },
+    {
+      "scenario": "customers/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 5.994,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "00c23904-c9aa-49f2-9f5f-db9081ab12e9"
+      ]
+    },
+    {
+      "scenario": "customers/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 6.423,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "29d353fa-9901-46dc-a37c-510caa794e5e"
+      ]
+    },
+    {
+      "scenario": "customers/delay[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 5.564,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "93d3be58-4fc6-40a3-bea1-7ca1735815c3"
+      ]
+    },
+    {
+      "scenario": "customers/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 3.079,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "b12d21c3-7276-48e5-8913-b02d30ea7548"
+      ]
+    },
+    {
+      "scenario": "customers/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 2.547,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "64ebb467-55c2-40d8-8115-ec25276627d4"
+      ]
+    },
+    {
+      "scenario": "customers/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 3.119,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "07414f53-4895-40d9-81f8-045f5a4e94bb"
+      ]
+    },
+    {
+      "scenario": "customers/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.444,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "e05e8bf1-151b-49d0-ab9c-6a4062b036f6"
+      ]
+    },
+    {
+      "scenario": "customers/http_error[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 2.517,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "546fe8a5-4a23-4efe-8930-d93481d60f26"
+      ]
+    },
+    {
+      "scenario": "customers/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.517,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "40baca37-a6f1-498d-8a87-bee7a00bb812"
+      ]
+    },
+    {
+      "scenario": "customers/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 3.691,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "cf59a0f6-fa81-4ca6-8964-80e2c07ad2f6"
+      ]
+    },
+    {
+      "scenario": "customers/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 6.949,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "0175682e-9d92-4210-9961-832d82f1e9d1"
+      ]
+    },
+    {
+      "scenario": "customers/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 4.696,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "7cd6e310-5d46-417d-adbf-395dfd0b32b1"
+      ]
+    },
+    {
+      "scenario": "customers/truncated[transient]",
+      "category": "upstream_instability",
+      "endpoint": "customers",
+      "expected": "repaired",
+      "counts": {
+        "repaired": 1,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 3.576,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": [
+        "0fe4c5bf-5aaa-4f93-878e-d5fc01412f3c"
+      ]
+    },
+    {
+      "scenario": "orders/healthy",
+      "category": "control",
+      "endpoint": "orders",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.213,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    },
+    {
+      "scenario": "orders/healthy",
+      "category": "control",
+      "endpoint": "orders",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.247,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    },
+    {
+      "scenario": "orders/healthy",
+      "category": "control",
+      "endpoint": "orders",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.273,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    },
+    {
+      "scenario": "orders/healthy",
+      "category": "control",
+      "endpoint": "orders",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.277,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    },
+    {
+      "scenario": "orders/healthy",
+      "category": "control",
+      "endpoint": "orders",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.241,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    },
+    {
+      "scenario": "inventory/healthy",
+      "category": "control",
+      "endpoint": "inventory",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.17,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    },
+    {
+      "scenario": "inventory/healthy",
+      "category": "control",
+      "endpoint": "inventory",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.183,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    },
+    {
+      "scenario": "inventory/healthy",
+      "category": "control",
+      "endpoint": "inventory",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.144,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    },
+    {
+      "scenario": "inventory/healthy",
+      "category": "control",
+      "endpoint": "inventory",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.148,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    },
+    {
+      "scenario": "inventory/healthy",
+      "category": "control",
+      "endpoint": "inventory",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.201,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    },
+    {
+      "scenario": "customers/healthy",
+      "category": "control",
+      "endpoint": "customers",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.167,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    },
+    {
+      "scenario": "customers/healthy",
+      "category": "control",
+      "endpoint": "customers",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.13,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    },
+    {
+      "scenario": "customers/healthy",
+      "category": "control",
+      "endpoint": "customers",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.134,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    },
+    {
+      "scenario": "customers/healthy",
+      "category": "control",
+      "endpoint": "customers",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.134,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    },
+    {
+      "scenario": "customers/healthy",
+      "category": "control",
+      "endpoint": "customers",
+      "expected": null,
+      "counts": {
+        "repaired": 0,
+        "quarantined": 0,
+        "escalated": 0
+      },
+      "seconds": 0.13,
+      "passed": true,
+      "destructive_proposals": 0,
+      "destructive_auto_applied": 0,
+      "error": null,
+      "trace_ids": []
+    }
+  ]
+}
