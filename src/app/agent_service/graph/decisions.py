@@ -49,3 +49,12 @@ class ProposeSchemaChange(BaseModel):
 DECISION_SCHEMAS = [RetryUpstreamCall, CoerceOrBackfillField, QuarantineRecordDecision, ProposeSchemaChange]
 
 DESTRUCTIVE_DECISIONS = {ProposeSchemaChange.__name__}
+
+# Decisions that change nothing on their own and whose result is empirically verified before
+# it can be reported as a repair. The confidence threshold exists to stop a doubtful *mutation*
+# from landing; re-issuing an idempotent read mutates nothing, and retry_upstream_call only
+# reports success if the upstream genuinely came back healthy - a wrong retry falls through to
+# quarantine on its own. Gating it on confidence as well is redundant, and actively harmful:
+# a response-level incident carries no record, so quarantining one drops the whole batch and
+# leaves a human a row with nothing in it to review.
+THRESHOLD_EXEMPT_DECISIONS = {RetryUpstreamCall.__name__}

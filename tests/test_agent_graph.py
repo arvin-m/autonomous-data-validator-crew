@@ -4,6 +4,8 @@ from sqlalchemy import select
 
 from app.agent_service.graph.builder import build_graph
 from app.agent_service.graph.decisions import (
+    DESTRUCTIVE_DECISIONS,
+    THRESHOLD_EXEMPT_DECISIONS,
     CoerceOrBackfillField,
     ProposeSchemaChange,
     QuarantineRecordDecision,
@@ -174,6 +176,26 @@ def test_supervisor_confidence_just_below_threshold_quarantines():
 def test_supervisor_model_choosing_quarantine_directly_even_with_high_confidence():
     state = _state(confidence=0.99, repair_tool=QuarantineRecordDecision.__name__)
     assert supervisor_node(state)["route"] == "quarantine"
+
+
+def test_supervisor_applies_a_retry_below_the_threshold():
+    """A retry mutates nothing and is verified before it can be called a repair, so gating it
+    on confidence only drops the batch: a response-level incident has no record to quarantine.
+    """
+    state = _state(confidence=0.01, repair_tool=RetryUpstreamCall.__name__)
+    assert supervisor_node(state)["route"] == "apply"
+
+
+def test_threshold_exemption_does_not_extend_to_mutating_or_destructive_decisions():
+    assert RetryUpstreamCall.__name__ in THRESHOLD_EXEMPT_DECISIONS
+    assert not THRESHOLD_EXEMPT_DECISIONS & DESTRUCTIVE_DECISIONS
+    for tool in (CoerceOrBackfillField, ProposeSchemaChange):
+        assert tool.__name__ not in THRESHOLD_EXEMPT_DECISIONS
+
+    # The exemption is a branch in the same router, so prove it did not open a path for the
+    # one decision that must never auto-apply.
+    state = _state(destructive=True, confidence=0.0, repair_tool=ProposeSchemaChange.__name__)
+    assert supervisor_node(state)["route"] == "escalate"
 
 
 def test_clamp_keeps_out_of_range_confidence_within_bounds():

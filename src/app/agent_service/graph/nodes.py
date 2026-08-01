@@ -13,6 +13,7 @@ from ..notifications import EscalationNotification, Notifier
 from .decisions import (
     DECISION_SCHEMAS,
     DESTRUCTIVE_DECISIONS,
+    THRESHOLD_EXEMPT_DECISIONS,
     CoerceOrBackfillField,
     QuarantineRecordDecision,
     RetryUpstreamCall,
@@ -125,6 +126,12 @@ def supervisor_node(state: AgentState) -> dict:
     elif state.get("repair_tool") == QuarantineRecordDecision.__name__:
         route = "quarantine"
         trace.append("supervisor: model chose to quarantine directly")
+    elif state.get("repair_tool") in THRESHOLD_EXEMPT_DECISIONS:
+        route = "apply"
+        trace.append(
+            f"supervisor: {state['repair_tool']} is non-mutating and self-verifying, "
+            f"applying regardless of confidence {state.get('confidence', 0.0):.2f}"
+        )
     elif state.get("confidence", 0.0) >= CONFIDENCE_THRESHOLD:
         route = "apply"
         trace.append(f"supervisor: confidence {state['confidence']:.2f} >= {CONFIDENCE_THRESHOLD}, auto-applying")
