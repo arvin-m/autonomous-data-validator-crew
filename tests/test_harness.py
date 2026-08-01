@@ -1,3 +1,6 @@
+import json
+
+from app.harness.__main__ import write_results
 from app.harness.metrics import compute, render_table
 from app.harness.runner import ScenarioResult
 from app.harness.scenarios import ESCALATED, NEEDS_HUMAN, REPAIRED, all_scenarios, outcome_matches
@@ -104,6 +107,43 @@ def test_fake_mode_output_refuses_to_be_quoted_as_a_result():
     metrics = compute([_result("a", REPAIRED, {"repaired": 1})])
     assert "MODE=fake" in render_table(metrics, "fake")
     assert "MODE=fake" not in render_table(metrics, "live")
+
+
+# --- Results persistence ---
+
+
+def test_partial_results_are_readable_and_labelled_incomplete(tmp_path):
+    out = tmp_path / "results.json"
+    write_results(out, mode="live", repetitions=5, results=[_result("a", REPAIRED, {"repaired": 1})], complete=False)
+
+    payload = json.loads(out.read_text())
+    assert payload["complete"] is False, "an interrupted run must not look like a finished one"
+    assert len(payload["results"]) == 1
+    assert payload["metrics"]["autonomous_resolution_rate"] == 1.0
+
+
+def test_a_later_write_replaces_the_earlier_one_without_leaving_a_temp_file(tmp_path):
+    out = tmp_path / "results.json"
+    results = [_result("a", REPAIRED, {"repaired": 1})]
+    write_results(out, mode="fake", repetitions=1, results=results, complete=False)
+    results.append(_result("b", ESCALATED, {"escalated": 1}))
+    write_results(out, mode="fake", repetitions=1, results=results, complete=True)
+
+    payload = json.loads(out.read_text())
+    assert payload["complete"] is True
+    assert len(payload["results"]) == 2
+    assert list(tmp_path.iterdir()) == [out]
+
+
+def test_the_recorded_model_matches_the_one_a_live_run_would_use(tmp_path, monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_MODEL", "claude-opus-5")
+    out = tmp_path / "results.json"
+
+    write_results(out, mode="live", repetitions=1, results=[], complete=True)
+    assert json.loads(out.read_text())["model"] == "claude-opus-5"
+
+    write_results(out, mode="fake", repetitions=1, results=[], complete=True)
+    assert json.loads(out.read_text())["model"] == "scripted"
 
 
 # --- Expiring faults (the mock-api change the transient scenarios depend on) ---

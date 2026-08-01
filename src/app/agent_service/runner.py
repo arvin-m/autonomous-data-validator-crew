@@ -23,6 +23,14 @@ from .tracing import invoke_config, new_trace_id
 # Shared with the retry executor so detection and verification agree - see client.py.
 UPSTREAM_INSTABILITY_TIMEOUT_THRESHOLD = UPSTREAM_TIMEOUT_THRESHOLD_SECONDS
 
+# Exported so callers that need to *report* which model ran cannot drift from the one that
+# actually ran. The harness records this in its results file.
+DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5"
+
+
+def configured_model_name() -> str:
+    return os.environ.get("ANTHROPIC_MODEL", DEFAULT_ANTHROPIC_MODEL)
+
 
 def _record_incident(entity_type: EndpointName, result: RecordValidationResult, record: dict[str, Any]) -> AgentState:
     first = result.failures[0]
@@ -119,7 +127,7 @@ def build_incidents(
 
 
 def _default_llm() -> BaseChatModel:
-    return ChatAnthropic(model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5"))
+    return ChatAnthropic(model=configured_model_name())
 
 
 def run_cycle(entity_type: EndpointName, llm: BaseChatModel | None = None) -> dict[str, int]:
