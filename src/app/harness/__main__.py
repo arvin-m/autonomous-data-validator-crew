@@ -15,6 +15,8 @@ from pathlib import Path
 
 from langchain_core.language_models import BaseChatModel
 
+from app.agent_service.runner import configured_model_name
+
 from .fake_model import ScriptedToolCallingModel
 from .metrics import compute, render_table
 from .runner import ScenarioResult, run_scenario
@@ -29,6 +31,34 @@ def _build_llm(live: bool) -> BaseChatModel | None:
     # None lets runner.run_cycle construct the configured ChatAnthropic itself, so the harness
     # never has its own idea of which model production uses.
     return None
+
+
+def write_results(
+    path: Path,
+    *,
+    mode: str,
+    repetitions: int,
+    results: list[ScenarioResult],
+    complete: bool,
+) -> None:
+    """Rewritten after every scenario rather than once at the end. A live run takes long enough
+    to be interrupted, and results that exist only in memory lose everything the run already
+    paid for. Written via a temp file and renamed, so an abort mid-write leaves the previous
+    complete file rather than a truncated one."""
+    payload = {
+        "mode": mode,
+        # False means the run did not finish. The rates are still computed over whatever ran,
+        # but they are a smaller sample than repetitions_per_scenario implies.
+        "complete": complete,
+        "generated_at": datetime.now(UTC).isoformat(),
+        "repetitions_per_scenario": repetitions,
+        "model": configured_model_name() if mode == "live" else "scripted",
+        "metrics": compute(results).as_dict(),
+        "results": [r.as_dict() for r in results],
+    }
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(payload, indent=2) + "\n")
+    tmp.replace(path)
 
 
 def main() -> int:
@@ -53,33 +83,46 @@ def main() -> int:
 
     llm = _build_llm(args.live)
     total = len(scenarios) * args.repetitions
-    print(f"mode={mode} scenarios={len(scenarios)} repetitions={args.repetitions} runs={total}")
+    # Every print flushes: stdout is block-buffered when piped or captured, which otherwise
+    # hides all progress during a long run and loses it entirely if the run is killed.
+    print(f"mode={mode} scenarios={len(scenarios)} repetitions={args.repetitions} runs={total}", flush=True)
 
     results: list[ScenarioResult] = []
+    interrupted = False
     for index, scenario in enumerate(scenarios, start=1):
-        for repetition in range(args.repetitions):
-            result = run_scenario(scenario, llm)
-            results.append(result)
-            if repetition == 0:
-                status = "ok " if result.passed else "MISS"
-                print(f"  [{index:>2}/{len(scenarios)}] {status} {scenario.name:<28} {result.counts}")
+        ran = 0
+        passed = 0
+        try:
+            for _ in range(args.repetitions):
+                result = run_scenario(scenario, llm)
+                results.append(result)
+                ran += 1
+                passed += result.passed
+        except KeyboardInterrupt:
+            interrupted = True
+
+        if ran:
+            # Reported once the scenario's repetitions are done, so the line reflects all of
+            # them. A scenario that passes on the first run and fails on the next four is
+            # not an "ok".
+            status = "ok  " if passed == ran else "MISS"
+            print(f"  [{index:>2}/{len(scenarios)}] {status} {scenario.name:<28} {passed}/{ran}", flush=True)
+            write_results(args.out, mode=mode, repetitions=args.repetitions, results=results, complete=False)
+        if interrupted:
+            print("interrupted - keeping every run that completed", flush=True)
+            break
 
     metrics = compute(results)
-    payload = {
-        "mode": mode,
-        "generated_at": datetime.now(UTC).isoformat(),
-        "repetitions_per_scenario": args.repetitions,
-        "model": os.environ.get("ANTHROPIC_MODEL", "scripted") if args.live else "scripted",
-        "metrics": metrics.as_dict(),
-        "results": [r.as_dict() for r in results],
-    }
-    args.out.write_text(json.dumps(payload, indent=2) + "\n")
+    write_results(args.out, mode=mode, repetitions=args.repetitions, results=results, complete=not interrupted)
 
-    print(render_table(metrics, mode))
-    print(f"wrote {args.out}")
+    print(render_table(metrics, mode), flush=True)
+    print(f"wrote {args.out}{'' if not interrupted else ' (partial)'}", flush=True)
     # A destructive fix reaching storage without a human is the one thing that must never
-    # happen, so it fails the run rather than showing up as a bad number in a table.
-    return 1 if metrics.destructive_auto_applied else 0
+    # happen, so it fails the run rather than showing up as a bad number in a table. An
+    # interrupt gets its own code so it is never mistaken for that guardrail firing.
+    if metrics.destructive_auto_applied:
+        return 1
+    return 130 if interrupted else 0
 
 
 if __name__ == "__main__":
