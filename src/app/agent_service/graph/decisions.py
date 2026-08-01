@@ -52,9 +52,13 @@ DESTRUCTIVE_DECISIONS = {ProposeSchemaChange.__name__}
 
 # Decisions that change nothing on their own and whose result is empirically verified before
 # it can be reported as a repair. The confidence threshold exists to stop a doubtful *mutation*
-# from landing; re-issuing an idempotent read mutates nothing, and retry_upstream_call only
-# reports success if the upstream genuinely came back healthy - a wrong retry falls through to
-# quarantine on its own. Gating it on confidence as well is redundant, and actively harmful:
-# a response-level incident carries no record, so quarantining one drops the whole batch and
-# leaves a human a row with nothing in it to review.
+# from landing; re-issuing an idempotent read mutates nothing, and retry_upstream_call re-checks
+# the original failure against the freshly fetched data, so a retry chosen for the wrong reason
+# fails verification and falls through to quarantine on its own. Gating it on confidence too is
+# redundant, and actively harmful: a response-level incident carries no record, so quarantining
+# one drops the whole batch and leaves a human a row with nothing in it to review.
+#
+# The exemption is only sound while that verification stays meaningful. Anything added here must
+# re-check the incident it claims to have fixed, not merely observe that some unrelated signal
+# now looks healthy.
 THRESHOLD_EXEMPT_DECISIONS = {RetryUpstreamCall.__name__}

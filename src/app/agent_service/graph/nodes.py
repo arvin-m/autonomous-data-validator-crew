@@ -194,8 +194,8 @@ def apply_repair_node(state: AgentState, session: Session, fetch_fn: FetchFn) ->
     confidence = state["confidence"]
 
     if repair_tool == RetryUpstreamCall.__name__:
-        result = retry_upstream_call(entity_type, fetch_fn)
-        if result is None:
+        unresolved = retry_upstream_call(entity_type, fetch_fn, check=state.get("check"), field=state.get("field"))
+        if unresolved is None:
             repository.write_audit_log(
                 session,
                 entity_type=entity_type,
@@ -206,9 +206,9 @@ def apply_repair_node(state: AgentState, session: Session, fetch_fn: FetchFn) ->
                 confidence_score=confidence,
                 trace_id=state.get("trace_id"),
             )
-            trace.append("apply_repair: retry succeeded, upstream is healthy again")
+            trace.append("apply_repair: retry succeeded, the original failure is gone")
             return {"decision": "repaired", "reasoning_trace": trace}
-        trace.append(f"apply_repair: retry did not resolve the issue ({result.message}), quarantining instead")
+        trace.append(f"apply_repair: retry did not resolve the issue ({unresolved}), quarantining instead")
         return _quarantine(
             state, session, trace, resolution="quarantined", proposed_action="retry_upstream_call_unverified"
         )
