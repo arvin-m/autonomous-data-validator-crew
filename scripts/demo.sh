@@ -25,20 +25,24 @@ run()  { printf '%s\n' "${CYAN}\$ $1${OFF}"; beat; eval "$1"; }
 
 json() { python3 -m json.tool 2>/dev/null || cat; }
 
+# The audit log is the closing shot, so only the opening reset clears it; the reset between
+# acts keeps it so the final dump shows the self-repair alongside the escalation.
 reset() {
+    local tables="quarantine, schema_overrides, order_line_items, orders, inventory, customers"
+    [ "${1:-}" = "--keep-audit" ] || tables="$tables, audit_log"
     curl -sS -X POST "$MOCK_API/admin/reset-faults" >/dev/null
     docker compose exec -T agent-service sh -c \
-        'cd /app && python -c "
+        "cd /app && python -c \"
 from sqlalchemy import text
 from app.storage.db import session_scope
 with session_scope() as s:
-    s.execute(text(\"TRUNCATE quarantine, schema_overrides, audit_log, order_line_items, orders, inventory, customers RESTART IDENTITY CASCADE\"))
-"' >/dev/null 2>&1
+    s.execute(text('TRUNCATE $tables RESTART IDENTITY CASCADE'))
+\"" >/dev/null 2>&1
 }
 
 trap 'curl -sS -X POST "$MOCK_API/admin/reset-faults" >/dev/null 2>&1 || true' EXIT
 
-clear
+clear || true
 printf '%s\n' "${BOLD}Self-Healing Data Pipeline${OFF}"
 note "A multi-agent pipeline that repairs its own upstream failures - and escalates the ones it shouldn't touch."
 reset
@@ -60,7 +64,7 @@ run "docker compose exec -T postgres psql -U pipeline -d pipeline -tAc 'select c
 printf '%s\n' "${GREEN}All 200 records landed, coerced and re-validated. No human involved.${OFF}"
 pause
 
-reset
+reset --keep-audit
 
 # ---------------------------------------------------------------------------
 say "2. The upstream adds a new field. The pipeline refuses to decide."
