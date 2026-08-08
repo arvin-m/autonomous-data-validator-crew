@@ -44,7 +44,7 @@ trap 'curl -sS -X POST "$MOCK_API/admin/reset-faults" >/dev/null 2>&1 || true' E
 
 clear || true
 printf '%s\n' "${BOLD}Self-Healing Data Pipeline${OFF}"
-note "A multi-agent pipeline that repairs its own upstream failures - and escalates the ones it shouldn't touch."
+note "A multi-agent pipeline that repairs its own upstream failures, and escalates the rest."
 reset
 pause
 
@@ -52,7 +52,8 @@ pause
 say "1. The upstream changes a field's type. The pipeline fixes it."
 note "total_amount starts arriving as a string instead of a number."
 
-run "curl -sS -X POST $MOCK_API/admin/inject-fault -H 'Content-Type: application/json' \\
+run "curl -sS -X POST $MOCK_API/admin/inject-fault \\
+  -H 'Content-Type: application/json' \\
   -d '{\"endpoint\":\"orders\",\"fault_type\":\"type_change\",\"params\":{}}' | json"
 pause
 
@@ -60,7 +61,8 @@ run "curl -sS -X POST '$AGENT/run-cycle?entity_type=orders' | json"
 note "Repaired. The agent coerced the field, re-validated every record, then ingested."
 pause
 
-run "docker compose exec -T postgres psql -U pipeline -d pipeline -tAc 'select count(*) from orders'"
+run "docker compose exec -T postgres psql -U pipeline -d pipeline \\
+  -tAc 'select count(*) from orders'"
 printf '%s\n' "${GREEN}All 200 records landed, coerced and re-validated. No human involved.${OFF}"
 pause
 
@@ -70,7 +72,8 @@ reset --keep-audit
 say "2. The upstream adds a new field. The pipeline refuses to decide."
 note "Accepting a schema change is destructive, so it is never auto-applied."
 
-run "curl -sS -X POST $MOCK_API/admin/inject-fault -H 'Content-Type: application/json' \\
+run "curl -sS -X POST $MOCK_API/admin/inject-fault \\
+  -H 'Content-Type: application/json' \\
   -d '{\"endpoint\":\"orders\",\"fault_type\":\"add_field\",\"params\":{}}' | json"
 pause
 
@@ -87,7 +90,7 @@ say "The agent was confident. It escalated anyway."
 run "curl -sS $AGENT/approvals | python3 -c \"
 import json,sys,textwrap
 r=json.load(sys.stdin)[0]['proposed_fix']['args']
-print(textwrap.fill(r['rationale'], 88, initial_indent='  ', subsequent_indent='  '))
+print(textwrap.fill(r['rationale'], 80, initial_indent='  ', subsequent_indent='  '))
 \""
 printf '%s\n' "${YELLOW}Confidence 0.90, and still not allowed to apply it. That is the guardrail.${OFF}"
 pause
@@ -104,7 +107,8 @@ pause
 # ---------------------------------------------------------------------------
 say "3. A human decides. The fix is re-verified, not blind-applied."
 
-run "curl -sS -X POST $AGENT/approvals/1/approve -H 'Content-Type: application/json' \\
+run "curl -sS -X POST $AGENT/approvals/1/approve \\
+  -H 'Content-Type: application/json' \\
   -d '{\"reviewer_note\":\"legitimate upstream change\"}' | python3 -c \"
 import json,sys
 r=json.load(sys.stdin)
@@ -115,8 +119,8 @@ note "The approval re-runs the agent's exact proposed fix and re-validates befor
 pause
 
 say "Every decision is on the audit log, with a trace id."
-run "docker compose exec -T postgres psql -U pipeline -d pipeline -c \\
-  'select entity_type, proposed_action, resolution, confidence_score from audit_log order by id'"
+run "docker compose exec -T postgres psql -U pipeline -d pipeline \\
+  -c 'select proposed_action, resolution, confidence_score from audit_log order by id'"
 pause
 
 printf '\n%s\n' "${BOLD}Fixed what it could. Escalated what it shouldn't decide alone.${OFF}"
