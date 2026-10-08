@@ -33,9 +33,7 @@ def _categorize(err: dict[str, Any], record: dict[str, Any]) -> FailureCategory:
 
 
 def validate_structural(entity_type: EndpointName, index: int, record: dict[str, Any]) -> RecordValidationResult:
-    """Re-validate a raw record against its mock_api schema. A Pydantic ValidationError
-    is not always schema_drift in this project's taxonomy - null_storm and malformed_date
-    also fail Pydantic, but must be categorized as data_quality to match FAULT_CATEGORY."""
+    """Validate one record; null and date failures are data_quality, others schema_drift."""
     schema = _SCHEMA_BY_ENTITY[entity_type]
     natural_key = record.get(_NATURAL_KEY_FIELD[entity_type])
     try:

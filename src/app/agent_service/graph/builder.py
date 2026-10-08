@@ -19,11 +19,7 @@ from .tools import FetchFn
 
 
 def build_graph(llm: BaseChatModel, session: Session, fetch_fn: FetchFn, notifier: Notifier | None = None):
-    """DI seam: production passes a real ChatAnthropic; tests pass a FakeToolCallingModel
-    and a fetch_fn backed by the in-process mock-api TestClient, so the full graph
-    topology and routing logic runs with no network call and no API key. `notifier` is
-    the same seam for the escalation channel - swap ConsoleNotifier for a Slack/email
-    implementation without touching the graph."""
+    """Compile the agent graph; model, upstream fetch and notifier are injected."""
     notifier = notifier or ConsoleNotifier()
     graph = StateGraph(AgentState)
     graph.add_node("monitor", monitor_node)

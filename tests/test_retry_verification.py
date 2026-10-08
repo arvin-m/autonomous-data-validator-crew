@@ -1,10 +1,4 @@
-"""A retry only counts as a repair if the failure that prompted it is actually gone.
-
-The regression these guard against: verification used to check nothing but HTTP response
-health. A retry chosen for a data-quality problem therefore always "succeeded" - the upstream
-returns 200 with exactly the same bad data - so the incident was reported as repaired while the
-batch was silently dropped and nothing was ingested.
-"""
+"""A retry counts as a repair only if the failure that prompted it is gone."""
 
 import time
 
@@ -79,11 +73,11 @@ def test_retry_on_healthy_data_reports_resolved(client):
     assert retry_upstream_call(EndpointName.ORDERS, _fetch_fn(client), check="structural", field="total_amount") is None
 
 
-# --- The same thing through the graph, which is where it actually bit ---
+# --- The same check through the graph ---
 
 
 def test_graph_does_not_report_a_repair_when_a_retry_leaves_the_data_broken(client, db_session):
-    """The exact shape of the original bug: model picks a retry for a data-quality incident."""
+    """Model picks a retry for a data-quality incident."""
     entity_type = EndpointName.ORDERS
     inject_fault(client, entity_type.value, FaultType.OUT_OF_RANGE.value)
     incident = _first_incident(client, entity_type)

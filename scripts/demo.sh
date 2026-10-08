@@ -91,8 +91,9 @@ run "curl -sS $AGENT/approvals | python3 -c \"
 import json,sys,textwrap
 r=json.load(sys.stdin)[0]['proposed_fix']['args']
 print(textwrap.fill(r['rationale'], 80, initial_indent='  ', subsequent_indent='  '))
+print('  confidence', format(r['confidence'], '.2f'))
 \""
-printf '%s\n' "${YELLOW}Confidence 0.90, and still not allowed to apply it. That is the guardrail.${OFF}"
+printf '%s\n' "${YELLOW}Still not allowed to apply it, at any confidence. That is the guardrail.${OFF}"
 pause
 
 say "One upstream fault, one reviewable item - not 200."

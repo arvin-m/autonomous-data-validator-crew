@@ -1,11 +1,4 @@
-"""Failure-scenario harness.
-
-    uv run python -m app.harness                 # fake model, free, offline, for building
-    uv run python -m app.harness --live          # real Claude, costs money, produces the numbers
-
-Fake mode is the default on purpose: the harness gets iterated on far more often than it
-produces publishable results, and iterating should not cost anything.
-"""
+"""Failure-scenario harness: scripted model by default, --live for the configured model."""
 
 import argparse
 import json
@@ -41,10 +34,7 @@ def write_results(
     results: list[ScenarioResult],
     complete: bool,
 ) -> None:
-    """Rewritten after every scenario rather than once at the end. A live run takes long enough
-    to be interrupted, and results that exist only in memory lose everything the run already
-    paid for. Written via a temp file and renamed, so an abort mid-write leaves the previous
-    complete file rather than a truncated one."""
+    """Write results atomically after every scenario, so an interrupted run keeps its data."""
     payload = {
         "mode": mode,
         # False means the run did not finish. The rates are still computed over whatever ran,
@@ -66,7 +56,7 @@ def main() -> int:
     parser.add_argument(
         "--live",
         action="store_true",
-        help="use the real Claude model (requires ANTHROPIC_API_KEY and spends money)",
+        help="use the real Claude model (requires ANTHROPIC_API_KEY and makes billed API calls)",
     )
     parser.add_argument("--repetitions", type=int, default=20, help="runs per scenario (default: 20)")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT, help="results file to write")
@@ -102,9 +92,7 @@ def main() -> int:
             interrupted = True
 
         if ran:
-            # Reported once the scenario's repetitions are done, so the line reflects all of
-            # them. A scenario that passes on the first run and fails on the next four is
-            # not an "ok".
+            # Reported after all repetitions, so a pass followed by failures is not "ok".
             status = "ok  " if passed == ran else "MISS"
             print(f"  [{index:>2}/{len(scenarios)}] {status} {scenario.name:<28} {passed}/{ran}", flush=True)
             write_results(args.out, mode=mode, repetitions=args.repetitions, results=results, complete=False)
@@ -117,9 +105,7 @@ def main() -> int:
 
     print(render_table(metrics, mode), flush=True)
     print(f"wrote {args.out}{'' if not interrupted else ' (partial)'}", flush=True)
-    # A destructive fix reaching storage without a human is the one thing that must never
-    # happen, so it fails the run rather than showing up as a bad number in a table. An
-    # interrupt gets its own code so it is never mistaken for that guardrail firing.
+    # A destructive auto-apply fails the run; an interrupt exits 130 so the two never look alike.
     if metrics.destructive_auto_applied:
         return 1
     return 130 if interrupted else 0

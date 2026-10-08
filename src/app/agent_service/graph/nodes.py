@@ -223,9 +223,7 @@ def apply_repair_node(state: AgentState, session: Session, fetch_fn: FetchFn) ->
             return _quarantine(
                 state, session, trace, resolution="quarantined", proposed_action="coerce_or_backfill_field_no_record"
             )
-        # The fix is verified per record, not once for the group: a coercion that works on the
-        # representative record can still fail on another, and those must not be counted as
-        # repaired just because they shared a failure signature.
+        # Verified per record: a fix that works on the representative can fail on another.
         group = state.get("records") or [record]
         verified: list[Any] = []
         unverified: list[dict[str, Any]] = []

@@ -10,8 +10,7 @@ from app.storage.models import Base
 # access to the values within the .ini file in use.
 config = context.config
 
-# Interpret the config file for Python logging.
-# This line sets up loggers basically.
+# Configure Python logging from the ini file.
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
@@ -19,9 +18,7 @@ target_metadata = Base.metadata
 
 
 def _get_url() -> str:
-    # alembic.ini's sqlalchemy.url is left blank on purpose; tests set it
-    # programmatically via Config.set_main_option, real usage relies on
-    # DATABASE_URL (same env var the app services read).
+    # Tests set sqlalchemy.url directly; services read DATABASE_URL.
     url = config.get_main_option("sqlalchemy.url") or os.environ.get("DATABASE_URL")
     if not url:
         raise RuntimeError("No database URL: set DATABASE_URL or alembic.ini's sqlalchemy.url")
@@ -29,17 +26,7 @@ def _get_url() -> str:
 
 
 def run_migrations_offline() -> None:
-    """Run migrations in 'offline' mode.
-
-    This configures the context with just a URL
-    and not an Engine, though an Engine is acceptable
-    here as well.  By skipping the Engine creation
-    we don't even need a DBAPI to be available.
-
-    Calls to context.execute() here emit the given string to the
-    script output.
-
-    """
+    """Run migrations in 'offline' mode, emitting SQL without a database connection."""
     context.configure(
         url=_get_url(),
         target_metadata=target_metadata,
@@ -52,12 +39,7 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
-    """Run migrations in 'online' mode.
-
-    In this scenario we need to create an Engine
-    and associate a connection with the context.
-
-    """
+    """Run migrations in 'online' mode against a live connection."""
     configuration = config.get_section(config.config_ini_section) or {}
     configuration["sqlalchemy.url"] = _get_url()
     connectable = engine_from_config(
