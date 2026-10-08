@@ -164,7 +164,8 @@ def _apply_coerce_or_backfill(session: Session, row: models.Quarantine, args: di
 
 def _apply_retry_upstream(session: Session, row: models.Quarantine, fetch_fn: FetchFn, confidence: float) -> None:
     entity_type = EndpointName(row.entity_type)
-    unresolved = retry_upstream_call(entity_type, fetch_fn)
+    incident = row.validation_errors[0] if row.validation_errors else {}
+    unresolved = retry_upstream_call(entity_type, fetch_fn, check=incident.get("check"), field=incident.get("field"))
     if unresolved is not None:
         raise FixNotVerifiedError(f"retry still failing: {unresolved}")
     repository.write_audit_log(

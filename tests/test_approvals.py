@@ -195,13 +195,13 @@ def test_approving_an_unknown_quarantine_id_raises(client, db_session):
         approvals.approve(db_session, _test_fetch_fn(client), 999999)
 
 
-def _quarantine_retry_proposal(db_session):
+def _quarantine_retry_proposal(db_session, check="http_error", field=None, message="upstream returned status 503"):
     row = repository.quarantine_record(
         db_session,
         EndpointName.ORDERS,
-        {"_response_level_check": "http_error", "message": "upstream returned status 503"},
-        [{"check": "http_error", "field": None, "msg": "upstream returned status 503"}],
-        reason="upstream returned status 503",
+        {"_response_level_check": check, "message": message},
+        [{"check": check, "field": field, "msg": message}],
+        reason=message,
         resolution="quarantined",
         proposed_fix={"tool": RetryUpstreamCall.__name__, "args": {"confidence": 0.9, "rationale": "transient"}},
     )
@@ -229,6 +229,27 @@ def test_approving_a_retry_after_the_upstream_recovers_applies_it(client, db_ses
     assert row.approval_status == "approved"
     entries = db_session.execute(select(AuditLog).order_by(AuditLog.id.desc())).scalars().all()
     assert entries[0].resolution == "approved_applied"
+
+
+def test_approving_a_retry_ignores_failures_unrelated_to_the_incident(client, db_session):
+    quarantine_id = _quarantine_retry_proposal(db_session)
+    inject_fault(client, EndpointName.ORDERS.value, FaultType.OUT_OF_RANGE.value, {"rate": 1.0})
+
+    row = approvals.approve(db_session, _test_fetch_fn(client), quarantine_id)
+    db_session.commit()
+
+    assert row.approval_status == "approved"
+
+
+def test_approving_a_retry_reports_the_original_failure_when_it_persists(client, db_session):
+    quarantine_id = _quarantine_retry_proposal(
+        db_session, check="out_of_range", field="total_amount", message="out_of_range violated on field 'total_amount'"
+    )
+    inject_fault(client, EndpointName.ORDERS.value, FaultType.NULL_STORM.value, {"rate": 1.0})
+    inject_fault(client, EndpointName.ORDERS.value, FaultType.OUT_OF_RANGE.value, {"rate": 1.0})
+
+    with pytest.raises(approvals.FixNotVerifiedError, match="out_of_range violated on field 'total_amount'"):
+        approvals.approve(db_session, _test_fetch_fn(client), quarantine_id)
 
 
 # --- Full schema-change round trip: propose -> escalate -> approve -> apply -> rollback ---
