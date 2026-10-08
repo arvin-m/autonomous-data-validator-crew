@@ -52,9 +52,7 @@ def _record_incident(entity_type: EndpointName, result: RecordValidationResult, 
 
 
 def _signature(incident: AgentState) -> tuple[str, str, str | None, str]:
-    """What makes two record failures 'the same incident'. A schema change upstream hits every
-    record in the batch identically; asking the model about each one separately costs an LLM
-    call per record and buries the human in identical approvals for a single root cause."""
+    """Failure signature that groups identical record failures into one incident."""
     return (
         incident["failure_category"],
         incident["check"],
@@ -131,9 +129,7 @@ def _default_llm() -> BaseChatModel:
 
 
 def run_cycle(entity_type: EndpointName, llm: BaseChatModel | None = None) -> dict[str, int]:
-    """Fetch entity_type from the mock upstream API, validate it, and run the agent graph
-    over every incident found. One session_scope() commit per incident, so one bad
-    incident does not roll back others already persisted in the same cycle."""
+    """Fetch, validate and run the graph per incident, committing each separately."""
     llm = llm or _default_llm()
     status_code, elapsed_seconds, raw_body = fetch_records(entity_type)
 

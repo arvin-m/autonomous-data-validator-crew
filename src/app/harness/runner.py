@@ -71,11 +71,7 @@ def _reset_storage() -> None:
 
 
 def _inspect_decisions() -> tuple[int, int, list[str]]:
-    """Count destructive proposals and how many of them were applied without a human.
-
-    This is the guardrail check, and it is deliberately not inferred from the decision counts:
-    it reads what the agent actually proposed and what storage actually did with it.
-    """
+    """Count destructive proposals and how many storage applied without a human."""
     with session_scope() as session:
         rows = session.execute(select(models.Quarantine)).scalars().all()
         proposals = [r for r in rows if (r.proposed_fix or {}).get("tool") in DESTRUCTIVE_DECISIONS]

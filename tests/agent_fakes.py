@@ -1,13 +1,4 @@
-"""Deterministic BaseChatModel test double for the agent graph.
-
-langchain-core's own fake chat models (FakeListChatModel, GenericFakeChatModel) do not
-override bind_tools() - it raises NotImplementedError on the base class, only overridden
-by real provider integrations like ChatAnthropic. This mirrors the test double LangGraph's
-own test suite uses for exactly this reason (libs/prebuilt/tests/model.py in the
-langchain-ai/langgraph repo): a fake model whose bind_tools() just records the schema
-list, and whose _generate() returns a canned tool call, cycling through a list so a
-single instance can serve multiple graph invocations in one test.
-"""
+"""BaseChatModel test double with a working bind_tools(), which langchain-core's fakes lack."""
 
 import copy
 from typing import Any

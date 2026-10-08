@@ -1,10 +1,6 @@
-"""Real, side-effecting executors - one per non-destructive decision in decisions.py.
+"""Side-effecting executors for the non-destructive decisions."""
 
-There is deliberately no executor here for ProposeSchemaChange. That absence is the
-structural guarantee behind "destructive proposals never auto-execute": even if the
-graph's routing logic had a bug, there is no function anywhere in this codebase that
-would apply a schema change, so it is not merely gated by a confidence threshold.
-"""
+# No executor exists for ProposeSchemaChange; that absence is the guardrail.
 
 import json
 from collections.abc import Callable
@@ -31,16 +27,7 @@ def retry_upstream_call(
     check: str | None = None,
     field: str | None = None,
 ) -> str | None:
-    """Re-fetch the entity and decide whether the incident that prompted the retry is gone.
-    Returns None when it is resolved, otherwise a human-readable reason why it is not.
-
-    A healthy HTTP response is NOT sufficient evidence of a repair. Only the three
-    response-level faults (`http_error`, `delay`, `truncated`) are actually fixed by the
-    response coming back clean. For a record- or batch-level failure, the upstream will happily
-    return 200 with exactly the same bad data, so verifying response health alone reports a
-    repair that never happened and silently drops the batch. So the original failure is
-    re-checked against the freshly fetched records, and the retry only counts if it is gone.
-    """
+    """Re-check the original incident on fresh data; None if resolved, else why not."""
     status_code, elapsed_seconds, raw_body = fetch_fn(entity_type)
     health = validate_response_health(
         status_code, elapsed_seconds, raw_body, timeout_threshold=UPSTREAM_TIMEOUT_THRESHOLD_SECONDS

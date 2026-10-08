@@ -90,9 +90,7 @@ class FaultConfig(BaseModel):
     endpoint: EndpointName
     fault_type: FaultType
     params: dict[str, Any] = Field(default_factory=dict)
-    # Responses this fault still applies to. None means it persists until reset. Setting it to 1
-    # models a *transient* failure - the blip a self-healing pipeline is supposed to ride out on
-    # its own, as opposed to a sustained outage that genuinely needs a human.
+    # Responses left before the fault clears; None persists, 1 models a transient blip.
     expires_after: int | None = None
 
 

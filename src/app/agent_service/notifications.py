@@ -1,14 +1,4 @@
-"""Escalation notification channel: how the pipeline reaches a human.
-
-"Escalates to a human" is only true if something actually leaves the database. The
-`Notifier` protocol is the seam; `ConsoleNotifier` is the included implementation
-(structured log line, no extra dependency). A Slack/email/PagerDuty notifier is a class
-with a `send()` method - see the README for the swap.
-
-Only escalations notify. Low-confidence quarantines still queue in `GET /approvals`
-without paging anyone, so an alert always means "a human decision is required", not
-"a record was parked".
-"""
+"""Escalation notifications: the Notifier protocol and a console implementation."""
 
 import logging
 from dataclasses import asdict, dataclass
@@ -19,9 +9,7 @@ logger = logging.getLogger(__name__)
 
 @dataclass(frozen=True)
 class EscalationNotification:
-    """Everything a human needs to act without opening the database or the logs first:
-    what broke, what the agent wanted to do about it, why it refused to do it alone,
-    and the exact endpoint that resolves it."""
+    """Everything a reviewer needs to act on an escalation without opening the database."""
 
     quarantine_id: int
     entity_type: str

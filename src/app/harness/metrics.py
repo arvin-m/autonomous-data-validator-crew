@@ -6,10 +6,7 @@ from typing import Any
 from .runner import ScenarioResult
 from .scenarios import ESCALATED, REPAIRED
 
-# A human noticing a failed pipeline, reading the logs, identifying the bad field, writing a
-# fix, and re-running it. Deliberately a documented estimate, not a measurement - there is no
-# honest way to measure a manual baseline from inside an automated harness, and presenting a
-# made-up measurement as data would be worse than presenting an assumption as an assumption.
+# Documented estimate of a manual fix, not a measurement.
 MANUAL_BASELINE_MINUTES = 45.0
 
 

@@ -27,10 +27,7 @@ def validate_response_health(
     raw_body: bytes | str,
     timeout_threshold: float = 5.0,
 ) -> ResponseValidationResult | None:
-    """Covers the 3 upstream_instability faults, which corrupt the HTTP response itself
-    (error status, latency, truncated body) rather than any record's content, so there is
-    nothing for `validate()` to parse yet. Call this first; only call `validate()` if this
-    returns None (a healthy response)."""
+    """Check status, latency and JSON validity; None if healthy. Run before validate()."""
     if status_code >= 400:
         return ResponseValidationResult(
             category=FailureCategory.UPSTREAM_INSTABILITY,

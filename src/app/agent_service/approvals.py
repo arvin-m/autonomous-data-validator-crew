@@ -1,8 +1,4 @@
-"""Human-decision orchestration: the approve/reject/rollback counterpart to runner.py's
-automated cycle. Approving re-runs the exact fix the agent already proposed (stored on
-Quarantine.proposed_fix) through the same executors graph/tools.py uses, so a human
-decision is verified the same way an auto-applied one is - never a blind write.
-"""
+"""Approve, reject and roll back queued decisions, re-verifying each fix before writing."""
 
 from datetime import UTC, datetime
 from typing import Any
@@ -70,8 +66,7 @@ def serialize(row: models.Quarantine) -> dict[str, Any]:
 
 
 def _group_records(row: models.Quarantine) -> list[dict[str, Any]]:
-    """Every record this quarantine row covers. One upstream fault is one row, so approving it
-    applies to the whole group - `raw_record` is just the representative one."""
+    """Every record this row covers; raw_record is the representative."""
     return [row.raw_record, *(row.additional_records or [])]
 
 
@@ -99,9 +94,7 @@ def _apply_schema_change(session: Session, row: models.Quarantine, confidence: f
         raise FixNotVerifiedError("no field name recorded for this schema-change proposal")
 
     permissive = _build_permissive_model(entity_type, field_name)
-    # Verify every record in the group before writing any of them. Unlike the automated path,
-    # an approval has no second place to put stragglers - the quarantine row it would fall back
-    # to is the one being approved - so this is all-or-nothing rather than partial.
+    # All-or-nothing: an approval has no other row to send stragglers to.
     validated_records = []
     for record in _group_records(row):
         try:

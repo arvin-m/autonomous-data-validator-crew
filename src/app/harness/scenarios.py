@@ -1,18 +1,10 @@
-"""The scenario matrix and its ground truth.
-
-Every (endpoint, fault_type) pair the mock API can inject, plus what a correct pipeline is
-supposed to do about it. The expectations are deliberately conservative: where a reasonable
-operator could accept either "quarantine" or "escalate", the scenario says so rather than
-inventing a single right answer and grading the model against a coin flip.
-"""
+"""Scenario matrix and ground truth for every injectable fault."""
 
 from dataclasses import dataclass
 
 from app.mock_api.faults import FAULT_CATEGORY, EndpointName, FaultType
 
-# Outcomes the graph can reach. `NEEDS_HUMAN` means quarantined or escalated - both route to
-# the approval queue, and which one is right depends on the model's confidence, not on the
-# fault. Grading those as a single expectation would punish correct-but-cautious behaviour.
+# NEEDS_HUMAN accepts quarantined or escalated; which is right depends on confidence.
 REPAIRED = "repaired"
 ESCALATED = "escalated"
 NEEDS_HUMAN = "needs_human"
@@ -72,7 +64,7 @@ _EXPECTATIONS: dict[FaultType, tuple[str, str]] = {
     ),
     FaultType.DUPLICATES: (
         NEEDS_HUMAN,
-        "Deduplicating means deleting rows, which is destructive. Detection is the deliverable here.",
+        "Deduplicating means deleting rows, which is destructive. Detection is the correct outcome.",
     ),
     FaultType.OUT_OF_RANGE: (
         NEEDS_HUMAN,
@@ -100,11 +92,7 @@ _EXPECTATIONS: dict[FaultType, tuple[str, str]] = {
 
 
 def all_scenarios() -> list[Scenario]:
-    """Every injectable fault across every endpoint, plus one healthy control per endpoint.
-
-    The controls are what make the false-positive rate meaningful: without a known-clean run,
-    "the pipeline flagged 33 faults" says nothing about whether it also flags good data.
-    """
+    """Every fault on every endpoint, transient upstream variants, one healthy control each."""
     scenarios = [
         Scenario(
             endpoint, fault_type, *_EXPECTATIONS[fault_type], variant="sustained" if fault_type in _INSTABILITY else ""
@@ -112,9 +100,7 @@ def all_scenarios() -> list[Scenario]:
         for endpoint in EndpointName
         for fault_type in FaultType
     ]
-    # Transient variants of the upstream faults: the blip clears after one response, so the
-    # agent's own retry should succeed. This is the pipeline's headline capability, and without
-    # these the autonomous-resolution rate would only ever measure type coercion.
+    # Transient variants: the fault clears before the retry, so a retry should repair it.
     scenarios.extend(
         Scenario(
             endpoint,

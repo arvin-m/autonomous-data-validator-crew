@@ -1,10 +1,4 @@
-"""A scripted stand-in for Claude, so the harness itself can be built and debugged for free.
-
-This is NOT a cheap substitute for the real model and its output must never be quoted as a
-result. It always makes the textbook-correct choice, so a fake run measures whether the harness
-plumbing works, not whether the agent is any good. Every results file records which mode
-produced it, and the summary refuses to present fake numbers as findings.
-"""
+"""Scripted stand-in for the LLM; it tests the harness and its output is never a result."""
 
 from typing import Any
 
@@ -22,9 +16,7 @@ from app.agent_service.graph.decisions import (
 
 
 def _decide(prompt: str) -> tuple[str, dict[str, Any]]:
-    """Pick a decision the same way a competent model would, from the prompt the repair node
-    builds. Keyed off the failure signature rather than the scenario, so the harness can't
-    accidentally feed itself the answer."""
+    """Choose the textbook decision from the failure signature, never from the scenario."""
     field = ""
     for line in prompt.splitlines():
         if line.startswith("field="):
@@ -57,7 +49,7 @@ def _decide(prompt: str) -> tuple[str, dict[str, Any]]:
 
 
 class ScriptedToolCallingModel(BaseChatModel):
-    """Deterministic, offline, and free. Mirrors ChatAnthropic's bind_tools/tool_calls surface."""
+    """Deterministic and offline. Mirrors ChatAnthropic's bind_tools/tool_calls surface."""
 
     def bind_tools(self, tools, **kwargs):
         return self

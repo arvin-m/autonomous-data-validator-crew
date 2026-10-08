@@ -60,12 +60,7 @@ def _max_plausible_date() -> datetime:
 
 
 def run_statistical_checks(entity_type: EndpointName, records: list[dict[str, Any]]) -> list[BatchFinding]:
-    """Run Great Expectations batch-level checks: null rate, numeric range, natural-key
-    uniqueness, and date sanity. Built fresh per call (not cached per entity) because
-    schema-drift faults can rename/drop the exact columns these checks target - a cached
-    suite built against one batch's columns would break on the next. Date and numeric
-    columns are pre-coerced defensively so a type_change fault elsewhere doesn't crash
-    this layer; Pydantic's structural layer is what actually catches type_change."""
+    """Great Expectations batch checks; rebuilt per call because drift can rename columns."""
     if not records:
         return []
 
@@ -103,9 +98,7 @@ def run_statistical_checks(entity_type: EndpointName, records: list[dict[str, An
         df[parsed_col] = df[date_field].apply(_coerce_datetime)
         suite.add_expectation(gx.expectations.ExpectColumnValuesToNotBeNull(column=parsed_col, mostly=0.9))
         checks.append(("malformed_date_unparseable", date_field))
-        # GX expectations exclude nulls from range checks by default, so this catches a
-        # different shape of problem than the not-null check above: a value that parses
-        # fine but falls outside a plausible operational date range.
+        # Dates that parse but fall outside a plausible range; GX range checks skip nulls.
         suite.add_expectation(
             gx.expectations.ExpectColumnValuesToBeBetween(
                 column=parsed_col, min_value=_MIN_PLAUSIBLE_DATE, max_value=_max_plausible_date(), mostly=0.9
