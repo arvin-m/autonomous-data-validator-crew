@@ -5,10 +5,11 @@ from sqlalchemy import select
 
 from app.agent_service import approvals
 from app.agent_service.graph.builder import build_graph
-from app.agent_service.graph.decisions import CoerceOrBackfillField, ProposeSchemaChange
+from app.agent_service.graph.decisions import CoerceOrBackfillField, ProposeSchemaChange, RetryUpstreamCall
 from app.agent_service.graph.nodes import apply_repair_node
 from app.agent_service.runner import build_incidents
 from app.mock_api.faults import EndpointName, FaultType
+from app.storage import repository
 from app.storage.models import AuditLog, Order, Quarantine, SchemaOverride
 from app.validation.service import validate
 from tests.agent_fakes import FakeToolCallingModel, tool_call
@@ -192,6 +193,42 @@ def test_approving_an_already_reviewed_quarantine_raises(client, db_session):
 def test_approving_an_unknown_quarantine_id_raises(client, db_session):
     with pytest.raises(approvals.QuarantineNotFoundError):
         approvals.approve(db_session, _test_fetch_fn(client), 999999)
+
+
+def _quarantine_retry_proposal(db_session):
+    row = repository.quarantine_record(
+        db_session,
+        EndpointName.ORDERS,
+        {"_response_level_check": "http_error", "message": "upstream returned status 503"},
+        [{"check": "http_error", "field": None, "msg": "upstream returned status 503"}],
+        reason="upstream returned status 503",
+        resolution="quarantined",
+        proposed_fix={"tool": RetryUpstreamCall.__name__, "args": {"confidence": 0.9, "rationale": "transient"}},
+    )
+    db_session.commit()
+    return row.id
+
+
+def test_approving_a_retry_while_the_upstream_still_fails_is_not_verified(client, db_session):
+    quarantine_id = _quarantine_retry_proposal(db_session)
+    inject_fault(client, EndpointName.ORDERS.value, FaultType.HTTP_ERROR.value)
+
+    with pytest.raises(approvals.FixNotVerifiedError, match="upstream returned status 503"):
+        approvals.approve(db_session, _test_fetch_fn(client), quarantine_id)
+    db_session.rollback()
+
+    assert db_session.get(Quarantine, quarantine_id).approval_status == "pending"
+
+
+def test_approving_a_retry_after_the_upstream_recovers_applies_it(client, db_session):
+    quarantine_id = _quarantine_retry_proposal(db_session)
+
+    row = approvals.approve(db_session, _test_fetch_fn(client), quarantine_id)
+    db_session.commit()
+
+    assert row.approval_status == "approved"
+    entries = db_session.execute(select(AuditLog).order_by(AuditLog.id.desc())).scalars().all()
+    assert entries[0].resolution == "approved_applied"
 
 
 # --- Full schema-change round trip: propose -> escalate -> approve -> apply -> rollback ---
