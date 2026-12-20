@@ -5,7 +5,9 @@ and Claude. It checks batches from an upstream API, uses an LLM agent to choose 
 failure, applies safe fixes after verifying them, and sends destructive changes to a person for
 approval.
 
-![Terminal demo: an upstream schema change is detected, a fix is proposed, and the change is escalated for approval](docs/escalation-demo.gif)
+https://github.com/user-attachments/assets/58f1c503-009a-462e-bfea-a2d226edb5ac
+
+*Full demo, including the LangSmith trace. The terminal section is sped up.*
 
 ## Features
 
