@@ -241,7 +241,7 @@ def apply_repair_node(state: AgentState, session: Session, fetch_fn: FetchFn) ->
                 unverified.append(candidate)
 
         for validated in verified:
-            repository.insert_valid(session, entity_type, validated)
+            repository.upsert_valid(session, entity_type, validated)
         if verified:
             # One audit row per decision, not per record - the decision is what a human
             # reviews, and the records themselves are already in the entity table.

@@ -1,7 +1,8 @@
+from datetime import UTC, datetime
 from typing import Any
 
 from pydantic import ValidationError
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.mock_api import schemas
@@ -40,7 +41,7 @@ def ingest_record(session: Session, entity_type: EndpointName, record: dict[str,
         reason = str(errors[0]["msg"]) if errors else "validation failed"
         return quarantine_record(session, entity_type, record, errors, reason=reason)
 
-    row = insert_valid(session, entity_type, validated)
+    row = upsert_valid(session, entity_type, validated)
     write_audit_log(
         session,
         entity_type=entity_type,
@@ -135,8 +136,15 @@ def list_quarantine(
     return list(session.execute(stmt).scalars())
 
 
-def insert_valid(session: Session, entity_type: EndpointName, validated):
-    """Insert an already-validated model without writing an audit entry."""
+def _as_utc(value: datetime) -> datetime:
+    # SQLite returns naive datetimes.
+    return value if value.tzinfo else value.replace(tzinfo=UTC)
+
+
+def upsert_valid(session: Session, entity_type: EndpointName, validated, as_of: datetime | None = None):
+    """Insert or update a validated record without an audit entry.
+
+    Returns None, leaving the row unchanged, if it was loaded after as_of."""
     if entity_type is EndpointName.CUSTOMERS:
         row = models.Customer(
             **validated.model_dump(exclude={"loyalty_tier"}),
@@ -153,6 +161,11 @@ def insert_valid(session: Session, entity_type: EndpointName, validated):
                 for li in validated.line_items
             ],
         )
-    session.add(row)
+    if as_of is not None:
+        stored = session.get(type(row), getattr(validated, _NATURAL_KEY_FIELD[entity_type]))
+        if stored is not None and stored.loaded_at is not None and _as_utc(stored.loaded_at) > _as_utc(as_of):
+            return None
+    row = session.merge(row)
+    row.loaded_at = func.now()
     session.flush()
     return row

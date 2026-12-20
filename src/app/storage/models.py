@@ -25,6 +25,8 @@ class Customer(Base):
     loyalty_tier: Mapped[str] = mapped_column(String(20), nullable=False)
     loyalty_points: Mapped[int] = mapped_column(Integer, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    # Set on every write, so an older approval cannot replace newer data.
+    loaded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class Inventory(Base):
@@ -38,6 +40,7 @@ class Inventory(Base):
     warehouse_location: Mapped[str] = mapped_column(String(50), nullable=False)
     reorder_threshold: Mapped[int] = mapped_column(Integer, nullable=False)
     last_restocked_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    loaded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class Order(Base):
@@ -50,6 +53,7 @@ class Order(Base):
     shipping_address: Mapped[str] = mapped_column(String(255), nullable=False)
     total_amount: Mapped[float] = mapped_column(Float, nullable=False)
     payment_method: Mapped[str] = mapped_column(String(50), nullable=False)
+    loaded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     line_items: Mapped[list["OrderLineItem"]] = relationship(back_populates="order", cascade="all, delete-orphan")
 

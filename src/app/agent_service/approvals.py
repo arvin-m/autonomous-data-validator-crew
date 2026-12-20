@@ -111,7 +111,7 @@ def _apply_schema_change(session: Session, row: models.Quarantine, confidence: f
             raise FixNotVerifiedError(f"record without the overridden field still fails validation: {exc}") from None
 
     for validated in validated_records:
-        repository.insert_valid(session, entity_type, validated)
+        repository.upsert_valid(session, entity_type, validated, as_of=row.quarantined_at)
     audit = repository.write_audit_log(
         session,
         entity_type=entity_type,
@@ -149,7 +149,7 @@ def _apply_coerce_or_backfill(session: Session, row: models.Quarantine, args: di
             raise FixNotVerifiedError(f"fix did not pass re-validation: {exc}") from None
 
     for validated in validated_records:
-        repository.insert_valid(session, entity_type, validated)
+        repository.upsert_valid(session, entity_type, validated, as_of=row.quarantined_at)
     # One audit row per human decision, matching the automated path.
     repository.write_audit_log(
         session,
