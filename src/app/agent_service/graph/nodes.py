@@ -194,7 +194,13 @@ def apply_repair_node(state: AgentState, session: Session, fetch_fn: FetchFn) ->
     confidence = state["confidence"]
 
     if repair_tool == RetryUpstreamCall.__name__:
-        unresolved = retry_upstream_call(entity_type, fetch_fn, check=state.get("check"), field=state.get("field"))
+        unresolved = retry_upstream_call(
+            entity_type,
+            fetch_fn,
+            check=state.get("check"),
+            field=state.get("field"),
+            accepted_fields=repository.accepted_fields(session, entity_type),
+        )
         if unresolved is None:
             repository.write_audit_log(
                 session,

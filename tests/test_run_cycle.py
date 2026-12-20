@@ -8,8 +8,10 @@ import pytest
 from sqlalchemy import func, select
 
 from app.agent_service import approvals, runner
+from app.agent_service.graph.tools import retry_upstream_call
 from app.harness.fake_model import ScriptedToolCallingModel
 from app.mock_api.faults import EndpointName, FaultType
+from app.storage import repository
 from app.storage.models import Customer, Inventory, Order, OrderLineItem, Quarantine
 from tests.helpers import inject_fault
 
@@ -116,3 +118,49 @@ def test_approval_does_not_replace_newer_data(
 
     db_session.refresh(order)
     assert (order.payment_method == "changed") is expected_kept
+
+
+def _escalate_new_field(client, db_session, cycle) -> Quarantine:
+    inject_fault(client, "orders", FaultType.ADD_FIELD.value)
+    assert cycle() == {**NOTHING, "escalated": 1}
+    return db_session.execute(select(Quarantine).order_by(Quarantine.id.desc()).limit(1)).scalar_one()
+
+
+def test_approved_field_is_accepted_in_later_batches_until_rolled_back(client, db_session, cycle, fetch):
+    item = _escalate_new_field(client, db_session, cycle)
+    approvals.approve(db_session, fetch, item.id)
+    db_session.commit()
+    assert cycle() == NOTHING
+
+    approvals.rollback_schema_override(db_session, item.id)
+    db_session.commit()
+    assert cycle() == {**NOTHING, "escalated": 1}
+
+
+def test_approved_field_does_not_hide_other_failures(client, db_session, cycle, fetch):
+    item = _escalate_new_field(client, db_session, cycle)
+    approvals.approve(db_session, fetch, item.id)
+    db_session.commit()
+    inject_fault(client, "orders", FaultType.ADD_FIELD.value, {"field": "coupon"})
+    assert cycle() == {**NOTHING, "escalated": 1}
+
+
+def test_one_rollback_deactivates_a_field_approved_twice(client, db_session, cycle, fetch):
+    first = _escalate_new_field(client, db_session, cycle)
+    second = _escalate_new_field(client, db_session, cycle)
+    client.post("/admin/reset-faults")
+    for item in (first, second):
+        approvals.approve(db_session, fetch, item.id)
+    approvals.rollback_schema_override(db_session, second.id)
+    db_session.commit()
+
+    inject_fault(client, "orders", FaultType.ADD_FIELD.value)
+    assert cycle() == {**NOTHING, "escalated": 1}
+
+
+def test_retry_accepts_an_approved_field(client, db_session, cycle, fetch):
+    item = _escalate_new_field(client, db_session, cycle)
+    approvals.approve(db_session, fetch, item.id)
+    db_session.commit()
+    accepted = repository.accepted_fields(db_session, EndpointName.ORDERS)
+    assert retry_upstream_call(EndpointName.ORDERS, fetch, check="null_rate", accepted_fields=accepted) is None

@@ -32,6 +32,20 @@ def get_schema(entity_type: EndpointName) -> type:
     return _SCHEMA_BY_ENTITY[entity_type]
 
 
+def accepted_fields(session: Session, entity_type: EndpointName) -> frozenset[str]:
+    """Extra fields accepted by approved, active schema changes."""
+    stmt = select(models.SchemaOverride.field_name).where(
+        models.SchemaOverride.entity_type == entity_type.value,
+        models.SchemaOverride.is_active.is_(True),
+    )
+    # A field the schema defines is never dropped from a record.
+    return frozenset(session.execute(stmt).scalars()) - set(_SCHEMA_BY_ENTITY[entity_type].model_fields)
+
+
+def drop_fields(records: list[dict[str, Any]], fields: frozenset[str]) -> list[dict[str, Any]]:
+    return [{k: v for k, v in record.items() if k not in fields} for record in records] if fields else records
+
+
 def ingest_record(session: Session, entity_type: EndpointName, record: dict[str, Any]):
     """Insert a valid record with an audit entry, or quarantine it; flushes, never commits."""
     try:

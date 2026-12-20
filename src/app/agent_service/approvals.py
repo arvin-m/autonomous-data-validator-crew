@@ -121,14 +121,16 @@ def _apply_schema_change(session: Session, row: models.Quarantine, confidence: f
         resolution="approved_applied",
         confidence_score=confidence,
     )
-    session.add(
-        models.SchemaOverride(
-            entity_type=entity_type.value,
-            field_name=field_name,
-            is_active=True,
-            applied_audit_log_id=audit.id,
+    # One active override per field, so a single rollback always deactivates it.
+    if field_name not in repository.accepted_fields(session, entity_type):
+        session.add(
+            models.SchemaOverride(
+                entity_type=entity_type.value,
+                field_name=field_name,
+                is_active=True,
+                applied_audit_log_id=audit.id,
+            )
         )
-    )
 
 
 def _apply_coerce_or_backfill(session: Session, row: models.Quarantine, args: dict, confidence: float) -> None:
@@ -165,7 +167,13 @@ def _apply_coerce_or_backfill(session: Session, row: models.Quarantine, args: di
 def _apply_retry_upstream(session: Session, row: models.Quarantine, fetch_fn: FetchFn, confidence: float) -> None:
     entity_type = EndpointName(row.entity_type)
     incident = row.validation_errors[0] if row.validation_errors else {}
-    unresolved = retry_upstream_call(entity_type, fetch_fn, check=incident.get("check"), field=incident.get("field"))
+    unresolved = retry_upstream_call(
+        entity_type,
+        fetch_fn,
+        check=incident.get("check"),
+        field=incident.get("field"),
+        accepted_fields=repository.accepted_fields(session, entity_type),
+    )
     if unresolved is not None:
         raise FixNotVerifiedError(f"retry still failing: {unresolved}")
     repository.write_audit_log(

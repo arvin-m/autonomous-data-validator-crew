@@ -158,7 +158,9 @@ def _process_batch(entity_type: EndpointName, llm: BaseChatModel, counts: dict[s
     if health is not None:
         incidents = [_response_incident(entity_type, health)]
     else:
-        records = json.loads(raw_body)
+        with session_scope() as session:
+            accepted = repository.accepted_fields(session, entity_type)
+        records = repository.drop_fields(json.loads(raw_body), accepted)
         result = validate(entity_type, records)
         _store_healthy(entity_type, records, result)
         incidents = build_incidents(entity_type, records, result)
