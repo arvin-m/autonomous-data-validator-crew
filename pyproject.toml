@@ -1,7 +1,7 @@
 [project]
 name = "self-healing-pipeline"
 version = "0.1.0"
-description = "Self-healing data pipeline with multi-agent validation"
+description = "Data pipeline with an LLM agent that repairs upstream faults and escalates destructive fixes"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

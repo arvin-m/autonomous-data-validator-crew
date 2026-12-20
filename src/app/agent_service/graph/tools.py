@@ -26,6 +26,7 @@ def retry_upstream_call(
     *,
     check: str | None = None,
     field: str | None = None,
+    accepted_fields: frozenset[str] = frozenset(),
 ) -> str | None:
     """Re-check the original incident on fresh data; None if resolved, else why not."""
     status_code, elapsed_seconds, raw_body = fetch_fn(entity_type)
@@ -42,7 +43,7 @@ def retry_upstream_call(
     except (json.JSONDecodeError, TypeError) as exc:
         return f"retry returned a body that could not be parsed: {exc}"
 
-    result = validate(entity_type, records)
+    result = validate(entity_type, repository.drop_fields(records, accepted_fields))
     if result.passed:
         return None
     return f"retry returned data that still fails validation: {_describe_failure(result, check, field)}"
