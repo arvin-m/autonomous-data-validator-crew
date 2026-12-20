@@ -44,7 +44,7 @@ trap 'curl -sS -X POST "$MOCK_API/admin/reset-faults" >/dev/null 2>&1 || true' E
 
 clear || true
 printf '%s\n' "${BOLD}Self-Healing Data Pipeline${OFF}"
-note "A multi-agent pipeline that repairs its own upstream failures, and escalates the rest."
+note "An LLM agent repairs upstream data faults and escalates the ones it must not fix."
 reset
 pause
 
