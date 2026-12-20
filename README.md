@@ -30,29 +30,28 @@ https://github.com/user-attachments/assets/58f1c503-009a-462e-bfea-a2d226edb5ac
 ## Architecture
 
 ```mermaid
-flowchart LR
-    UP["Upstream API<br/>(mock, fault injection)"] --> CHECK["Validation<br/>response, schema, batch"]
-    CHECK -->|incident| MON
+flowchart TB
+    up["Upstream API (mock)"] --> check["Validation"]
+    check -->|"healthy records"| db[("Postgres")]
+    check -->|"incidents"| agent
 
-    subgraph GRAPH["Agent graph"]
-        direction LR
-        MON["monitor"] --> VAL["validate"] --> REP["repair<br/>(LLM)"] --> SUP{"supervisor"}
+    subgraph agent["LangGraph agent"]
+        repair["Repair (LLM)"] --> sup["Supervisor"]
+        sup -->|"safe fix"| apply["Apply and verify"]
+        sup -->|"low confidence"| quar["Quarantine"]
+        sup -->|"schema change"| esc["Escalate"]
+        apply -->|"not verified"| quar
     end
 
-    SUP -->|"safe fix"| APPLY["apply repair"]
-    SUP -->|"low confidence"| QUAR["quarantine"]
-    SUP -->|"destructive"| ESC["escalate"]
-
-    APPLY --> DB[("Postgres<br/>records, review queue, audit log")]
-    APPLY -->|"not verified"| QUAR
-    QUAR --> DB
-    ESC --> DB
-    ESC --> NOTE["Notification"]
-    REVIEW["Approval API"] <--> DB
+    apply -->|"fixed records"| db
+    quar -->|"review item"| db
+    esc -->|"review item"| db
+    esc --> note["Notification"]
+    db <--> review["Approval API"]
 ```
 
-Only the repair step calls the model. The [design notes](docs/design.md) cover each step, the
-approval rules, and the current limits.
+Only the repair step calls the model. Postgres holds the records, the review queue, and the audit
+log. The [design notes](docs/design.md) cover each step, the approval rules, and the current limits.
 
 ## Getting started
 
